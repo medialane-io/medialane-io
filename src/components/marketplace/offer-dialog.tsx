@@ -21,7 +21,7 @@ import {
   orderFormSchema,
   type OrderFormValues,
 } from "@medialane/ui";
-import { useDurationOptions } from "@/lib/use-duration-options";
+import { useDurationOptions } from "@medialane/ui";
 import { resolveImage } from "@/lib/utils";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { useTokenBalance, hasSufficientBalance } from "@medialane/ui/utils/media-wallet/use-erc20-balance";

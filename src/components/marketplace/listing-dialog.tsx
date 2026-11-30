@@ -22,7 +22,7 @@ import {
   orderFormSchema,
   type OrderFormValues,
 } from "@medialane/ui";
-import { useDurationOptions } from "@/lib/use-duration-options";
+import { useDurationOptions } from "@medialane/ui";
 import { resolveImage } from "@/lib/utils";
 import { useT } from "@medialane/ui/i18n";
 

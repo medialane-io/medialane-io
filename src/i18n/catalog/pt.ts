@@ -2,12 +2,6 @@ import type { Catalog } from "@medialane/ui/i18n";
 
 const pt: Catalog = {
   ". Balances update shortly.": ". Os saldos são atualizados em instantes.",
-  "1 Day": "1 dia",
-  "1 Year": "1 ano",
-  "2 Years": "2 anos",
-  "30 Days": "30 dias",
-  "6 Months": "6 meses",
-  "7 Days": "7 dias",
   "@{value} is available!": "@{value} está disponível!",
   "A backup key brings this wallet back on any browser through the account email.": "Uma chave de backup recupera esta carteira em qualquer navegador pelo e-mail da conta.",
   "A passkey secures the account.": "Uma passkey protege a conta.",

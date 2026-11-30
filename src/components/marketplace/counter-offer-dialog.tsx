@@ -17,7 +17,7 @@ import { useMarketplaceTransaction } from "@/hooks/use-marketplace-transaction";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { makeCounterOffer } from "@/lib/marketplace-intents";
 import { CurrencyIcon } from "@medialane/ui/currency-icon";
-import { useDurationOptions } from "@/lib/use-duration-options";
+import { useDurationOptions } from "@medialane/ui";
 import { useT } from "@medialane/ui/i18n";
 
 function toRawWei(humanAmount: string, decimals: number): string {
