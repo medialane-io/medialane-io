@@ -2,7 +2,7 @@
 
 import { useRouter, usePathname } from "@medialane/ui/router";
 import { Wallet } from "lucide-react";
-import type { MedialaneApp } from "@medialane/ui";
+import { useMediaWallet, type MedialaneApp } from "@medialane/ui";
 import { requireAccount, requireSignedIn } from "@/lib/account-gate";
 import { connectHref } from "@/lib/connect-href";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
@@ -18,6 +18,7 @@ export function useAppAdapter(): MedialaneApp {
   const { session } = useSession();
   const router = useRouter();
   const pathname = usePathname();
+  const { open: openWallet } = useMediaWallet();
   return {
     getClient: getMedialaneClient,
     walletAddress: address ?? null,
@@ -36,6 +37,7 @@ export function useAppAdapter(): MedialaneApp {
       origin: "https://starknet.medialane.io",
     },
     resolveImage,
+    onTopUp: () => openWallet({ name: "home", autoOpenReceive: true }),
     getSigner: () => {
       requireAccount(signer);
       return {

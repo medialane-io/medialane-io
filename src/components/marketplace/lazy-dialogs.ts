@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
 
-export const PurchaseDialog = dynamic(() => import("./purchase-dialog").then((m) => m.PurchaseDialog), { ssr: false });
+export const PurchaseDialog = dynamic(() => import("@medialane/ui/marketplace/purchase-dialog").then((m) => m.PurchaseDialog), { ssr: false });
 export const OfferDialog = dynamic(() => import("@medialane/ui/marketplace/offer-dialog").then((m) => m.OfferDialog), { ssr: false });
 export const ListingDialog = dynamic(() => import("@medialane/ui/marketplace/listing-dialog").then((m) => m.ListingDialog), { ssr: false });
 export const TransferDialog = dynamic(() => import("@medialane/ui/marketplace/transfer-asset-dialog").then((m) => m.TransferAssetDialog), { ssr: false });
