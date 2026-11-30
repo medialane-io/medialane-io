@@ -1,6 +1,6 @@
 "use client";
 
-import { UserFacingError, PurchasePanel, TransactionDialogStates, successMessages, ActionButton, useMediaWallet } from "@medialane/ui";
+import { UserFacingError, PurchasePanel, TransactionDialogStates, successMessages, ActionButton, useMediaWallet, useMarketplaceTransaction, fulfillOrder, createSwapIntent } from "@medialane/ui";
 import { useState } from "react";
 import { useRouter } from "@medialane/ui/router";
 import { ShoppingCart, RefreshCw } from "lucide-react";
@@ -9,13 +9,10 @@ import { RewardEarned } from "@medialane/ui";
 import { assetHref as buildAssetHref } from "@/lib/routes";
 import { Button } from "@medialane/ui/button";
 import { MarketplaceDialog } from "@/components/marketplace/dialog-frame";
-import { useMarketplaceTransaction } from "@/hooks/use-marketplace-transaction";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { useOnOpen } from "@medialane/ui/utils/use-on-open";
-import { fulfillOrder } from "@/lib/marketplace-intents";
 import type { ApiOrder } from "@medialane/sdk";
 import { resolveImage } from "@/lib/utils";
-import { createSwapIntent } from "@/lib/wallet/swap-calls";
 import { getMedialaneClient } from "@/lib/medialane-client";
 import { useT } from "@medialane/ui/i18n";
 

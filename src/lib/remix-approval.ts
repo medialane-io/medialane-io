@@ -2,7 +2,7 @@ import { formatAmount } from "@medialane/sdk";
 import { executeIntent, mintedTokenIdFromReceipt } from "@medialane/sdk/starknet";
 import { uploadJsonToIpfs } from "@medialane/ui";
 import type { RemixOffer } from "@/types/remix-offers";
-import { createListing, type MarketplaceContext } from "./marketplace-intents";
+import { createListing, type MarketplaceContext } from "@medialane/ui";
 
 export interface RemixCollection {
   contractAddress: string;

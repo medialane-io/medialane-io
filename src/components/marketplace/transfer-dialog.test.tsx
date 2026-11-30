@@ -6,8 +6,8 @@ import { createFakeMarketplaceTransaction } from "../../../test/fake-marketplace
 const { control: fake, useFakeMarketplaceTransaction } = createFakeMarketplaceTransaction();
 const transfers: unknown[] = [];
 
-await mockForThisFile("@/hooks/use-marketplace-transaction", { useMarketplaceTransaction: useFakeMarketplaceTransaction as never });
-await mockForThisFile("@/lib/marketplace-intents", {
+await mockForThisFile("@medialane/ui", {
+  useMarketplaceTransaction: useFakeMarketplaceTransaction as never,
   transferNft: (async (_ctx: unknown, input: unknown) => {
     transfers.push(input);
     return "0xtx";

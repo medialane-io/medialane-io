@@ -6,7 +6,7 @@ import { createFakeMarketplaceTransaction } from "../../../test/fake-marketplace
 
 const { control: fake, useFakeMarketplaceTransaction } = createFakeMarketplaceTransaction();
 
-await mockForThisFile("@/hooks/use-marketplace-transaction", { useMarketplaceTransaction: useFakeMarketplaceTransaction as never });
+await mockForThisFile("@medialane/ui", { useMarketplaceTransaction: useFakeMarketplaceTransaction as never });
 await mockForThisFile("@/hooks/use-wallet-native-session", {
   useWalletNativeSession: () => ({ address: "0xabc", hasWallet: true, isDeployed: true, signer: null }),
 });

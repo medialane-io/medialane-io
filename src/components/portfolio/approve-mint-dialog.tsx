@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { getService } from "@medialane/sdk";
-import { ApproveMintDialog as ApproveMintDialogView, useCollectionsByOwner } from "@medialane/ui";
+import { ApproveMintDialog as ApproveMintDialogView, useCollectionsByOwner, useMarketplaceTransaction } from "@medialane/ui";
 import { requireSignedIn } from "@/lib/account-gate";
 import { assetHref } from "@/lib/routes";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { useSession } from "@medialane/ui/utils/use-session";
-import { useMarketplaceTransaction } from "@/hooks/use-marketplace-transaction";
 import { approveRemix } from "@/lib/remix-approval";
 import type { RemixOffer } from "@/types/remix-offers";
 

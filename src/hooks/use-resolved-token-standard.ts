@@ -1,8 +1,7 @@
 "use client";
 
-import { useCollection } from "@medialane/ui";
+import { useCollection, resolveTokenStandard, type TokenStandard } from "@medialane/ui";
 
-import { resolveTokenStandard, type TokenStandard } from "@/lib/protocol/token-standard";
 
 export function useResolvedTokenStandard(
   contractAddress: string | null,

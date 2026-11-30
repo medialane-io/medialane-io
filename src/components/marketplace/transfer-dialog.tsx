@@ -1,9 +1,7 @@
 "use client";
 
-import { TransferDialog as TransferDialogView } from "@medialane/ui";
-import { useMarketplaceTransaction } from "@/hooks/use-marketplace-transaction";
+import { TransferDialog as TransferDialogView, useMarketplaceTransaction, transferNft } from "@medialane/ui";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
-import { transferNft } from "@/lib/marketplace-intents";
 import { useResolvedTokenStandard } from "@/hooks/use-resolved-token-standard";
 import { resolveImage } from "@/lib/utils";
 

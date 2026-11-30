@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { hash } from "starknet";
 import type { RemixOffer } from "@/types/remix-offers";
-import type { MarketplaceContext } from "./marketplace-intents";
+import type { MarketplaceContext } from "@medialane/ui";
 import { approveRemix, type RemixCollection } from "./remix-approval";
 
 const OWNER = "0xa11ce";

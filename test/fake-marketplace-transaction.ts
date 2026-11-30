@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { TransactionPhase } from "@medialane/ui";
-import type { MarketplaceContext } from "@/lib/marketplace-intents";
+import type { MarketplaceContext } from "@medialane/ui";
 
 interface FakeTransactionControl {
   started: number;

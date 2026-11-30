@@ -8,12 +8,10 @@ import { AlertCircle, CheckCircle2, ExternalLink, Loader2, Sparkles } from "luci
 import { Button } from "@medialane/ui/button";
 import { MarketplaceDialog } from "@/components/marketplace/dialog-frame";
 import { useCancelOrder } from "@/hooks/use-cancel-order";
-import { useMarketplaceTransaction } from "@/hooks/use-marketplace-transaction";
-import { fulfillOrder } from "@/lib/marketplace-intents";
 import { useAcceptOffer } from "@/hooks/use-accept-offer";
 import { AcceptOfferDialog, CancelOrderDialog, CounterOfferDialog, ListingDialog, TransferDialog } from "@/components/marketplace/lazy-dialogs";
 import { EXPLORER_URL, SUPPORTED_TOKENS } from "@/lib/constants";
-import { ArchiveAssetDialog, formatDisplayPrice, IconTile } from "@medialane/ui";
+import { ArchiveAssetDialog, formatDisplayPrice, IconTile, useMarketplaceTransaction, fulfillOrder } from "@medialane/ui";
 import { resolveImage } from "@/lib/utils";
 import { useT } from "@medialane/ui/i18n";
 
