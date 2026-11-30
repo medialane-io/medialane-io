@@ -1,5 +1,5 @@
 import { createAppGateway } from "@medialane/sdk";
-import { ALLOW } from "./allowlist";
+import { ALLOW, CACHEABLE_GETS } from "./allowlist";
 
 const gateway = createAppGateway({
   appId: "MEDIALANE_IO",
@@ -7,6 +7,7 @@ const gateway = createAppGateway({
   apiKey: process.env.MEDIALANE_API_KEY,
   appSecret: process.env.MEDIALANE_APP_SECRET,
   allow: ALLOW,
+  cacheableGets: CACHEABLE_GETS,
 });
 
 async function handle(req: Request, ctx: { params: Promise<{ path: string[] }> }): Promise<Response> {

@@ -58,3 +58,20 @@ test("rpc, paymaster and swap quote calls go through the gateway with the sessio
     expect(forwarded?.get("x-account-session")).toBe("s1");
   }
 });
+
+test("public reads without a session are cacheable at the edge", async () => {
+  const res = await GET(new Request("http://localhost/api/proxy/v1/collections"), params("collections"));
+  expect(res.headers.get("cache-control")).toBe("public, s-maxage=30, stale-while-revalidate=120");
+});
+
+test("order reads are never cached, so a user sees their own listing at once", async () => {
+  const res = await GET(new Request("http://localhost/api/proxy/v1/orders/token/0x1/1"), params("orders", "token", "0x1", "1"));
+  expect(res.headers.get("cache-control")).toBeNull();
+});
+
+test("reads with a session are never cached", async () => {
+  const req = new NextRequest("http://localhost/api/proxy/v1/tokens/owned/0x1");
+  req.cookies.set("ml_account_session", "s1");
+  const res = await GET(req, params("tokens", "owned", "0x1"));
+  expect(res.headers.get("cache-control")).toBeNull();
+});

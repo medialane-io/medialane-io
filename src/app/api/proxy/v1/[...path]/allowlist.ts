@@ -96,6 +96,8 @@ export const ALLOW: Record<string, RegExp[]> = {
 
 };
 
+export const CACHEABLE_GETS: RegExp[] = [/^collections(\/|$)/, /^tokens(\/|$)/, /^coins(\/|$)/, /^activities(\/|$)/, /^rewards\/config$/, /^search(\/|$)/];
+
 export function isPathAllowed(method: string, path: string): boolean {
   return (ALLOW[method.toUpperCase()] ?? []).some((re) => re.test(path));
 }
