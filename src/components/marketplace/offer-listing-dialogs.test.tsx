@@ -6,12 +6,12 @@ import { createFakeMarketplaceTransaction } from "../../../test/fake-marketplace
 
 const { control: fake, useFakeMarketplaceTransaction } = createFakeMarketplaceTransaction();
 
-await mockForThisFile("@medialane/ui", { useMarketplaceTransaction: useFakeMarketplaceTransaction as never });
+await mockForThisFile("@medialane/ui", {
+  useMarketplaceTransaction: useFakeMarketplaceTransaction as never,
+  useResolvedTokenStandard: () => ({ tokenStandard: "ERC721", collectionStandard: "ERC721", isResolving: false }),
+});
 await mockForThisFile("@/hooks/use-wallet-native-session", {
   useWalletNativeSession: () => ({ address: "0xabc", hasWallet: true, isDeployed: true, signer: null }),
-});
-await mockForThisFile("@/hooks/use-resolved-token-standard", {
-  useResolvedTokenStandard: () => ({ tokenStandard: "ERC721", collectionStandard: "ERC721", isResolving: false }),
 });
 await mockForThisFile("@medialane/ui/utils/media-wallet/use-erc20-balance", {
   useTokenBalance: () => ({ rawBalance: null, decimals: 6, isLoading: false }) as never,

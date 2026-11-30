@@ -5,11 +5,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertTriangle, HandCoins, Layers } from "lucide-react";
 import { useConfetti } from "@medialane/ui/utils/use-confetti";
-import { RewardEarned, usdValueFor, useMarketplaceTransaction, makeOffer } from "@medialane/ui";
+import { RewardEarned, usdValueFor, useMarketplaceTransaction, makeOffer, useResolvedTokenStandard } from "@medialane/ui";
 import { Form } from "@medialane/ui/form";
 import { MarketplaceDialog, DialogErrorAlert, DialogSignInGate, DialogNote } from "@/components/marketplace/dialog-frame";
 import { useOnOpen } from "@medialane/ui/utils/use-on-open";
-import { useResolvedTokenStandard } from "@/hooks/use-resolved-token-standard";
 import {
   TransactionDialogStates,
   successMessages,

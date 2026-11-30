@@ -3,9 +3,8 @@
 import { useCallback, useState } from "react";
 import { AcceptOfferDialog, CancelOrderDialog, ListingDialog, OfferDialog, PurchaseDialog, TransferDialog } from "@/components/marketplace/lazy-dialogs";
 import type { ApiOrder } from "@medialane/sdk";
-import { useAcceptOffer, type AcceptOfferHook } from "@/hooks/use-accept-offer";
 import type { AssetMarketActions, AssetMarketContext } from "@medialane/ui";
-import { useCancelOrder, type CancelOrderHook } from "@/hooks/use-cancel-order";
+import { useAcceptOffer, useCancelOrder, type AcceptOfferHook, type CancelOrderHook } from "@medialane/ui";
 
 type TokenStandard = "ERC721" | "ERC1155" | "UNKNOWN";
 
