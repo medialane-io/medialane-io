@@ -6,7 +6,7 @@ import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { useWalletWriteAction } from "@/hooks/use-wallet-write-action";
 import { useEmailVerificationStatus } from "@/hooks/use-email-verification-required";
 
-import { useMyUsernameClaim } from "@/hooks/use-username-claims";
+import { useMyUsernameClaim } from "@medialane/ui";
 
 import { useSession } from "@medialane/ui/utils/use-session";
 import { mediaWallet } from "@/lib/wallet/client";

@@ -1,15 +1,10 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { ListingDialog } from "@/components/marketplace/listing-dialog";
-import { OfferDialog } from "@/components/marketplace/offer-dialog";
-import { PurchaseDialog } from "@/components/marketplace/purchase-dialog";
-import { TransferDialog } from "@/components/marketplace/transfer-dialog";
-import { AcceptOfferDialog } from "@/components/marketplace/accept-offer-dialog";
+import { AcceptOfferDialog, CancelOrderDialog, ListingDialog, OfferDialog, PurchaseDialog, TransferDialog } from "@/components/marketplace/lazy-dialogs";
 import type { ApiOrder } from "@medialane/sdk";
 import { useAcceptOffer, type AcceptOfferHook } from "@/hooks/use-accept-offer";
 import type { AssetMarketActions, AssetMarketContext } from "@medialane/ui";
-import { CancelOrderDialog } from "@/components/marketplace/cancel-order-dialog";
 import { useCancelOrder, type CancelOrderHook } from "@/hooks/use-cancel-order";
 
 type TokenStandard = "ERC721" | "ERC1155" | "UNKNOWN";

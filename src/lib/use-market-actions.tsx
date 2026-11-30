@@ -3,8 +3,7 @@
 import { useState } from "react";
 import type { CollectionMarketActions } from "@medialane/ui";
 import type { ApiOrder, ApiToken } from "@medialane/sdk";
-import { PurchaseDialog } from "@/components/marketplace/purchase-dialog";
-import { OfferDialog } from "@/components/marketplace/offer-dialog";
+import { OfferDialog, PurchaseDialog } from "@/components/marketplace/lazy-dialogs";
 
 export function useMarketActions(): CollectionMarketActions {
   const [order, setOrder] = useState<ApiOrder | null>(null);

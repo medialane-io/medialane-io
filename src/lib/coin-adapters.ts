@@ -19,8 +19,7 @@ export function useCoinsAdapter({ filter, sort }: { filter: CoinFilter; sort: Co
   const service = filter === "all" ? "" : coinServiceIds(filter)[0] ?? "";
   const { data, isLoading } = useSWR<ApiResponse<ApiCoin[]>>(
     `coins-${filter}-${sort}`,
-    () => getMedialaneClient().api.coins.list({ limit: 24, service: service || undefined, sort: sort || undefined }),
-    { revalidateOnFocus: false }
+    () => getMedialaneClient().api.coins.list({ limit: 24, service: service || undefined, sort: sort || undefined })
   );
 
   return { collections: data?.data ?? [], isLoading, counts: data?.meta?.counts };
@@ -29,8 +28,7 @@ export function useCoinsAdapter({ filter, sort }: { filter: CoinFilter; sort: Co
 export function useCoin(address: string | null) {
   const { data, isLoading } = useSWR<ApiCoin>(
     address ? `coin-${address}` : null,
-    () => getMedialaneClient().api.coins.get(address!),
-    { revalidateOnFocus: false }
+    () => getMedialaneClient().api.coins.get(address!)
   );
   return { coin: data ?? null, isLoading };
 }

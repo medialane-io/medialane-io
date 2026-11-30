@@ -9,7 +9,7 @@ import { FastMint } from "@/components/launchpad/fast-mint";
 import { ProfileLivePreview } from "@/components/settings/profile-live-preview";
 import { SettingsGate, SettingsPage, SettingsSection } from "@/components/settings/settings-page";
 import { useProfileForm } from "@/hooks/use-profile-form";
-import { useMyUsernameClaim } from "@/hooks/use-username-claims";
+import { useMyUsernameClaim } from "@medialane/ui";
 import { resolveImage } from "@/lib/utils";
 import { useT } from "@medialane/ui/i18n";
 

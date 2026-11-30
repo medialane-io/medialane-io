@@ -9,7 +9,7 @@ import { useCollectionsByOwner, useTokensByOwner, useUserOrders } from "@mediala
 
 
 import { useSecurityStatus } from "@/hooks/use-security-status";
-import { useMyUsernameClaim } from "@/hooks/use-username-claims";
+import { useMyUsernameClaim } from "@medialane/ui";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { emailRow, usernameRow, walletRow } from "@/lib/settings/rows";
 import { useT } from "@medialane/ui/i18n";

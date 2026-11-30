@@ -11,7 +11,7 @@ import { SettingsGate, SettingsPage, SettingsSection } from "@/components/settin
 import { UsernameClaimSection } from "@/components/settings/username-claim-section";
 import type { ProfileForm } from "@/components/settings/types";
 import { useProfileForm } from "@/hooks/use-profile-form";
-import { useMyUsernameClaim } from "@/hooks/use-username-claims";
+import { useMyUsernameClaim } from "@medialane/ui";
 import { isValidUrl, URL_FIELDS } from "@/lib/settings/profile";
 import { useT } from "@medialane/ui/i18n";
 
