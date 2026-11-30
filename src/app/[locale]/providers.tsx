@@ -1,7 +1,6 @@
 "use client";
 
 import { ThemeProvider } from "next-themes";
-import { SWRConfig } from "swr";
 import { Provider as TooltipProvider } from "@radix-ui/react-tooltip";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { useEffect } from "react";
@@ -28,27 +27,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
       <TooltipProvider delayDuration={300}>
-        <SWRConfig
-          value={{
-            onError: (err: unknown) => {
-              const status =
-                err && typeof err === "object" && "status" in err && typeof (err as { status: unknown }).status === "number"
-                  ? (err as { status: number }).status
-                  : null;
-              if (status === 404) return;
-
-              console.error("request failed", err);
-            },
-          }}
-        >
-          {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
-          <IpfsGatewayFallback primary={IPFS_GATEWAY} />
+        {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+        <IpfsGatewayFallback primary={IPFS_GATEWAY} />
+        <AppAdapter>
           <OnboardingGate />
-          <AppAdapter>
-            <AppShell>{children}</AppShell>
-          </AppAdapter>
-          <SelfFundConsentDialog consent={walletConsent} />
-        </SWRConfig>
+          <AppShell>{children}</AppShell>
+        </AppAdapter>
+        <SelfFundConsentDialog consent={walletConsent} />
       </TooltipProvider>
     </ThemeProvider>
   );

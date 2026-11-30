@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import useSWR from "swr";
+import useSWR, { useSWRConfig } from "swr";
 import { normalizeWalletAddress } from "@medialane/sdk/starknet";
 import { loadSealedOwner, onWalletChange } from "@/lib/wallet/store";
 import { isDeployed as checkIsDeployed } from "@/lib/wallet/account-ops";
@@ -25,33 +25,33 @@ function sessionOwner(sealed: SealedOwner | null, sessionWallet: string | null |
   return normalizeWalletAddress(sealed.address) === normalizeWalletAddress(sessionWallet) ? sealed : null;
 }
 
+const WALLET_DEPLOYED_KEY = "wallet-deployed";
+
+const quiet = { revalidateOnFocus: false, revalidateOnReconnect: false, shouldRetryOnError: false } as const;
+
+const isDeployedKey = (key: unknown) => Array.isArray(key) && key[0] === WALLET_DEPLOYED_KEY;
+
 export function useWalletNativeSession(): WalletNativeSession {
   const { session, isLoading } = useSession();
   const [stored, setStored] = useState<SealedOwner | null>(() => loadSealedOwner());
-  const [deployed, setDeployed] = useState<boolean | null>(null);
+  const { mutate } = useSWRConfig();
 
   useEffect(() => {
     const sync = () => setStored(loadSealedOwner());
     sync();
-    return onWalletChange(sync);
-  }, []);
+    return onWalletChange(() => {
+      sync();
+      void mutate(isDeployedKey);
+    });
+  }, [mutate]);
 
   const sealed = sessionOwner(stored, session?.walletAddress);
 
-  useEffect(() => {
-    if (!sealed) {
-      setDeployed(null);
-      return;
-    }
-    checkIsDeployed(sealed.address).then(setDeployed).catch(() => setDeployed(null));
-  }, [sealed]);
+  const deployedCheck = useSWR(sealed ? [WALLET_DEPLOYED_KEY, sealed.address] : null, () => checkIsDeployed(sealed!.address), quiet);
+  const deployed = sealed && !deployedCheck.error ? deployedCheck.data ?? null : null;
 
   const checkKey = sealed && deployed === true ? [WALLET_STEP_KEY, sealed.address, sealed.ownerPubKey] : null;
-  const check = useSWR(checkKey, () => checkWalletStep(), {
-    revalidateOnFocus: false,
-    revalidateOnReconnect: false,
-    shouldRetryOnError: false,
-  });
+  const check = useSWR(checkKey, () => checkWalletStep(), quiet);
   const step = checkKey === null ? undefined : check.error ? null : check.data?.type;
 
   const usable = sealed !== null && !keyNotUsable(step) ? sealed : null;

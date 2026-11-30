@@ -20,14 +20,14 @@ const { useWalletNativeSession } = await import("./use-wallet-native-session");
 const { SWRConfig } = await import("swr");
 const { createElement } = await import("react");
 const fresh = { wrapper: ({ children }: { children: React.ReactNode }) => createElement(SWRConfig, { value: { provider: () => new Map() } }, children) };
-const { saveSealedOwner, clearSealedOwner } = await import("@/lib/wallet/store");
+const { saveSealedOwner, clearSealedOwner, notifyWalletChange } = await import("@/lib/wallet/store");
 
 const FAKE = {
   credentialId: "cred1", ownerPubKey: "0xabc", address: "0xdeadbeef", iv: "iv1", ciphertext: "ct1",
 };
 
 async function mount(hook: () => ReturnType<typeof useWalletNativeSession>, options?: Parameters<typeof renderHook>[1]) {
-  const view = renderHook(hook, options as never);
+  const view = renderHook(hook, (options ?? fresh) as never);
   await act(async () => {});
   return view;
 }
@@ -135,5 +135,31 @@ test("a wallet check that fails keeps the wallet usable", async () => {
   const { result } = await mount(() => useWalletNativeSession(), fresh);
   await waitFor(() => expect(result.current.status).toBe("ready"));
   expect(result.current.hasWallet).toBe(true);
+  await act(async () => clearSealedOwner());
+});
+
+test("several components share one deploy check for the same wallet", async () => {
+  sessionWallet = "0xdeadbeef";
+  saveSealedOwner(FAKE);
+  let calls = 0;
+  deployedCheck = async () => {
+    calls++;
+    return true;
+  };
+  const { result } = renderHook(() => [useWalletNativeSession(), useWalletNativeSession(), useWalletNativeSession()], fresh);
+  await waitFor(() => expect(result.current[0].isDeployed).toBe(true));
+  expect(calls).toBe(1);
+  await act(async () => clearSealedOwner());
+});
+
+test("re-checks deployment when the wallet changes", async () => {
+  sessionWallet = "0xdeadbeef";
+  saveSealedOwner(FAKE);
+  deployedCheck = async () => false;
+  const { result } = await mount(() => useWalletNativeSession());
+  await waitFor(() => expect(result.current.isDeployed).toBe(false));
+  deployedCheck = async () => true;
+  await act(async () => notifyWalletChange());
+  await waitFor(() => expect(result.current.isDeployed).toBe(true));
   await act(async () => clearSealedOwner());
 });

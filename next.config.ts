@@ -1,46 +1,19 @@
 import type { NextConfig } from "next";
 import { DEFAULT_LOCALE, LOCALES } from "@medialane/ui/i18n";
+import { securityHeaders } from "@medialane/ui/utils/security-headers";
 
 const BACKEND_ORIGIN =
   process.env.NEXT_PUBLIC_MEDIALANE_BACKEND_URL ?? "https://api.medialane.io";
 
 const UNLOCALIZED_SEGMENTS = ["api", "_next", ...LOCALES.map(({ code }) => code)].join("|");
 
-const enforcedCsp = [
-  "base-uri 'self'",
-  "object-src 'none'",
-  "frame-ancestors 'self'",
-  "form-action 'self'",
-].join("; ");
-
-const reportOnlyCsp = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
-  "media-src 'self' data: blob: https:",
-  "font-src 'self' data:",
-  `connect-src 'self' ${BACKEND_ORIGIN} https://uploads.pinata.cloud https://www.google-analytics.com https://region1.google-analytics.com`,
-  "worker-src 'self' blob:",
-  "frame-src 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-  "frame-ancestors 'self'",
-  "form-action 'self'",
-].join("; ");
-
-const securityHeaders = [
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Content-Security-Policy", value: enforcedCsp },
-  { key: "Content-Security-Policy-Report-Only", value: reportOnlyCsp },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  {
-    key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
+const securityHeaderList = securityHeaders({
+  frameAncestors: "'self'",
+  permissions: ["camera", "microphone", "geolocation"],
+  reportOnly: {
+    connectSrc: [BACKEND_ORIGIN, "https://uploads.pinata.cloud", "https://www.google-analytics.com", "https://region1.google-analytics.com"],
   },
-];
+});
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -76,7 +49,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders,
+        headers: securityHeaderList,
       },
     ];
   },

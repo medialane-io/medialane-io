@@ -11,11 +11,10 @@ import {
   StatPillRow,
   usePlatformStats,
   useMarketplaceFilters,
+  ListingsGrid, useMarketActions
 } from "@medialane/ui";
 import { getTokenBySymbol } from "@medialane/sdk";
-import { ListingsGrid } from "@/components/marketplace/listings-grid";
 import { ActivityTicker } from "@/components/shared/activity-ticker";
-import { useMarketActions } from "@/lib/use-market-actions";
 import { useT } from "@medialane/ui/i18n";
 
 function PlatformStatsBar() {

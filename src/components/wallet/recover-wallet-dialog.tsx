@@ -8,7 +8,7 @@ import { AddressDisplay, MarketplaceConfirmStep, MarketplaceProcessingState, des
 import { Button } from "@medialane/ui/button";
 import { InvalidRecoveryKeyError, parseRecoveryKey, signRecoveryKeyProof } from "@medialane/sdk/starknet";
 import { useSession } from "@medialane/ui/utils/use-session";
-import { MEDIALANE_BACKEND_URL } from "@/lib/constants";
+import { appBackendUrl } from "@medialane/ui/utils/app-client";
 import { getMedialaneClient } from "@/lib/medialane-client";
 import { isOwnerOf } from "@/lib/wallet/devices";
 import { sealImportedOwnerKey } from "@/lib/wallet/passkey";
@@ -64,7 +64,7 @@ export function RecoverWalletDialog({ open, onOpenChange }: RecoverWalletDialogP
         return;
       }
       setStep("securing");
-      const proof = await signRecoveryKeyProof({ backendUrl: MEDIALANE_BACKEND_URL, key: recovery });
+      const proof = await signRecoveryKeyProof({ backendUrl: appBackendUrl(), key: recovery });
       await getMedialaneClient().api.account.recoverWalletWithKey(proof);
       saveSealedOwner(sealed);
       notifyWalletChange();

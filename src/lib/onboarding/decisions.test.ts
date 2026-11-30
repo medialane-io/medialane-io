@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { afterEmailCheck, afterRegister, isEmailAddress, walletStep } from "./decisions";
+import { afterEmailCheck, afterRegister, walletStep } from "./decisions";
 
 const onWallet = (address: string) => ({ address, onWallet: true });
 
@@ -79,14 +79,6 @@ describe("the wallet step for a signed-in user", () => {
   });
 });
 
-describe("the email field", () => {
-  test("accepts a full address", () => {
-    expect(isEmailAddress("name@example.com")).toBe(true);
-  });
-
-  test("refuses text that is not an address", () => {
-    expect(isEmailAddress("bfjsdbkfjs")).toBe(false);
-    expect(isEmailAddress("name@")).toBe(false);
-    expect(isEmailAddress("")).toBe(false);
-  });
+test("onboarding decisions do not import zod (they load on every page)", async () => {
+  expect(await Bun.file(new URL("./decisions.ts", import.meta.url)).text()).not.toContain('from "zod"');
 });
