@@ -3,8 +3,6 @@ import { LOCALES, translate, withLocale, type LocaleInfo } from "@medialane/ui/i
 import { loadMessages } from "@/i18n/messages";
 import { createSeo } from "@medialane/ui/utils/seo";
 
-export type { BreadcrumbItem } from "@medialane/ui/utils/seo";
-
 export const {
   APP_URL,
   absoluteUrl,

@@ -3,7 +3,6 @@
 import { useParams } from "next/navigation";
 import { AssetPage } from "@medialane/ui";
 import type { ApiCollection, ApiToken } from "@medialane/sdk";
-import { useAssetMarketActions } from "./asset-marketplace-dialogs";
 
 export default function AssetPageClient({
   initialToken,
@@ -19,7 +18,6 @@ export default function AssetPageClient({
       tokenId={tokenId}
       initialToken={initialToken}
       initialCollection={initialCollection}
-      useMarketActions={useAssetMarketActions}
     />
   );
 }

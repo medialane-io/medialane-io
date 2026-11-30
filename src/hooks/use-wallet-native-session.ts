@@ -25,7 +25,7 @@ function sessionOwner(sealed: SealedOwner | null, sessionWallet: string | null |
   return normalizeWalletAddress(sealed.address) === normalizeWalletAddress(sessionWallet) ? sealed : null;
 }
 
-export const WALLET_DEPLOYED_KEY = "wallet-deployed";
+const WALLET_DEPLOYED_KEY = "wallet-deployed";
 
 const quiet = { revalidateOnFocus: false, revalidateOnReconnect: false, shouldRetryOnError: false } as const;
 
