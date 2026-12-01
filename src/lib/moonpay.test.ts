@@ -10,7 +10,7 @@ test("signs exactly like MoonPay's published test vector", () => {
 });
 
 test("the link buys STRK on Starknet for the account, signed over its query string", () => {
-  const url = new URL(moonPayStarknetBuyUrl(keys, ADDRESS, "203.0.113.7"));
+  const url = new URL(moonPayStarknetBuyUrl(keys, ADDRESS, ["203.0.113.7"]));
   expect(url.origin).toBe("https://buy-sandbox.moonpay.com");
   expect(url.searchParams.get("apiKey")).toBe("pk_test_abc");
   expect(url.searchParams.get("currencyCode")).toBe("strk_strk");
@@ -20,10 +20,16 @@ test("the link buys STRK on Starknet for the account, signed over its query stri
   expect(url.searchParams.get("signature")).toBe(moonPaySign("sk_test_xyz", unsigned));
 });
 
-test("live keys open live MoonPay; no IP means no IP binding", () => {
-  const url = new URL(moonPayStarknetBuyUrl({ publishableKey: "pk_live_abc", secretKey: "sk_live_xyz" }, ADDRESS, null));
+test("live keys open live MoonPay", () => {
+  const url = new URL(moonPayStarknetBuyUrl({ publishableKey: "pk_live_abc", secretKey: "sk_live_xyz" }, ADDRESS, []));
   expect(url.origin).toBe("https://buy.moonpay.com");
-  expect(url.searchParams.has("allowedIpAddress")).toBe(false);
+});
+
+test("binds up to two distinct IPs, ignoring invalid ones", () => {
+  const url = new URL(moonPayStarknetBuyUrl(keys, ADDRESS, ["2001:DB8::1", "203.0.113.7", "203.0.113.7", "junk", null]));
+  expect(url.searchParams.get("allowedIpAddress")).toBe(
+    [moonPaySign("sk_test_xyz", "2001:db8::1"), moonPaySign("sk_test_xyz", "203.0.113.7")].join(","),
+  );
 });
 
 test("normalizes IPs the way MoonPay matches them", () => {

@@ -11,7 +11,7 @@ const securityHeaderList = securityHeaders({
   frameAncestors: "'self'",
   permissions: ["camera", "microphone", "geolocation"],
   reportOnly: {
-    connectSrc: [BACKEND_ORIGIN, "https://uploads.pinata.cloud", "https://www.google-analytics.com", "https://region1.google-analytics.com"],
+    connectSrc: [BACKEND_ORIGIN, "https://uploads.pinata.cloud", "https://www.google-analytics.com", "https://region1.google-analytics.com", "https://api.moonpay.com"],
   },
 });
 
