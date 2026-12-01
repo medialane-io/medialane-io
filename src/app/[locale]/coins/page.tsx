@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
 const title = msg("Coins");
-const description = msg("Discover creator coins and memecoins.");
+const description = msg("Discover coins.");
 
 export const generateMetadata = pageMetadata({
   path: "/coins",

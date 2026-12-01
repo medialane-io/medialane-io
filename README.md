@@ -33,7 +33,7 @@ Creators deserve more than a place to post. They deserve a permanent record that
 - **NFT Drop:** Launch a new collection your audience can get directly from you, for free or at your price.
 
 **Coins**
-- **Creator Coin:** Create a coin to build your community, launched with its own liquidity pair.
+- **Coin:** Create a coin to build your community, launched with its own liquidity pair.
 
 **Membership**
 - **POP Protocol:** Issue soulbound certificates as lasting proof of participation and achievement.
