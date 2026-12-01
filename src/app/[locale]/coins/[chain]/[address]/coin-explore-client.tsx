@@ -171,7 +171,7 @@ export function CoinExploreClient({ address }: { address: string }) {
               <ArrowUp className="h-4 w-4" />{" "}{t("Send {symbol}", { symbol })}
             </button>
             <button
-              onClick={() => openWalletPanel({ name: "home", autoOpenReceive: true })}
+              onClick={() => openWalletPanel({ name: "home", autoOpenFundAccount: true })}
               className="flex items-center justify-center gap-2 rounded-2xl border border-border/60 bg-card/70 py-3 text-sm font-semibold transition-colors hover:bg-card"
             >
               <ArrowDown className="h-4 w-4" /> {t("Receive")}
