@@ -85,7 +85,6 @@ const pt: Catalog = {
   "Discover coins.": "Descubra moedas.",
   "Discover on Medialane": "Descobrir na Medialane",
   "Docs": "Docs",
-  "Documentation": "Documentação",
   "Email": "E-mail",
   "Email confirmed.": "E-mail confirmado.",
   "Email — Settings": "E-mail — Configurações",
