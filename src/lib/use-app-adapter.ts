@@ -37,7 +37,7 @@ export function useAppAdapter(): MedialaneApp {
       origin: "https://starknet.medialane.io",
     },
     resolveImage,
-    onTopUp: () => openWallet({ name: "home", autoOpenReceive: true }),
+    onTopUp: () => openWallet({ name: "home", autoOpenFundAccount: true }),
     getSigner: () => {
       requireAccount(signer);
       return {
