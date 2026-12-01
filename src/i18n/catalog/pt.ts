@@ -82,7 +82,7 @@ const pt: Catalog = {
   "Days": "Dias",
   "Devices": "Dispositivos",
   "Devices — Settings": "Dispositivos — Configurações",
-  "Discover creator coins and memecoins.": "Descubra moedas de criador e memecoins.",
+  "Discover coins.": "Descubra moedas.",
   "Discover on Medialane": "Descobrir na Medialane",
   "Docs": "Docs",
   "Documentation": "Documentação",

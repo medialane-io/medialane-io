@@ -53,7 +53,7 @@ export function CoinExploreClient({ address }: { address: string }) {
   if (!isLoading && !coin) return null;
 
   const isStarknet = (coin?.chain ?? "STARKNET").toString().toUpperCase() === "STARKNET";
-  const name = coin?.name ?? "Creator Coin";
+  const name = coin?.name ?? "Coin";
   const symbol = coin?.symbol ?? "COIN";
   const logoUri = coin?.image;
   const logo = resolveImage(logoUri);
