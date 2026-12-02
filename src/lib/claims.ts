@@ -2,7 +2,7 @@ import { Gift } from "lucide-react";
 import { COLLECTION_NAME_CLAIM, type ServiceDefinition, type ServiceOverrides } from "@medialane/ui";
 import { msg } from "@medialane/ui/i18n";
 
-export const SHARED_CLAIM_KEYS = ["claim-username", "claim-collection", "claim-memecoin"] as const;
+export const SHARED_CLAIM_KEYS = ["claim-username", "add-collection", "claim-memecoin"] as const;
 
 export const AIRDROP_CLAIM: ServiceDefinition = {
   key: "claim-airdrop",
