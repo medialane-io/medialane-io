@@ -76,7 +76,7 @@ test("the proxy allows exactly these routes", () => {
       "^auth\\/siws\\/nonce$",
       "^coins\\/sync$",
       "^collection-slug-claims$",
-      "^collections\\/(register|sync-tx|add-request)$",
+      "^collections\\/(register|sync-tx)$",
       "^intents\\/[a-z-]+$",
       "^metadata\\/(upload|upload-file|upload-directory)$",
       "^paymaster\\/(invoke|deploy)\\/(build|execute)$",
