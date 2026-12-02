@@ -1,11 +1,9 @@
 import type { NextConfig } from "next";
-import { DEFAULT_LOCALE, LOCALES } from "@medialane/ui/i18n";
 import { securityHeaders } from "@medialane/ui/utils/security-headers";
+import { localeRedirects, localeRewrites } from "./src/i18n/locale-routes";
 
 const BACKEND_ORIGIN =
   process.env.NEXT_PUBLIC_MEDIALANE_BACKEND_URL ?? "https://api.medialane.io";
-
-const UNLOCALIZED_SEGMENTS = ["api", "_next", ...LOCALES.map(({ code }) => code)].join("|");
 
 const securityHeaderList = securityHeaders({
   frameAncestors: "'self'",
@@ -22,13 +20,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [],
-      afterFiles: [
-        { source: "/", destination: `/${DEFAULT_LOCALE}` },
-        {
-          source: `/:first((?!(?:${UNLOCALIZED_SEGMENTS})(?:/|$))[^/.]+)/:rest*`,
-          destination: `/${DEFAULT_LOCALE}/:first/:rest*`,
-        },
-      ],
+      afterFiles: localeRewrites(),
       fallback: [],
     };
   },
@@ -43,6 +35,7 @@ const nextConfig: NextConfig = {
       { source: "/asset/:contract(0x[0-9a-fA-F]+)/:tokenId", destination: "/asset/starknet/:contract/:tokenId", permanent: true },
       { source: "/collections/:contract(0x[0-9a-fA-F]+)",    destination: "/collections/starknet/:contract",    permanent: true },
       { source: "/coins/:address(0x[0-9a-fA-F]+)",           destination: "/coins/starknet/:address",            permanent: true },
+      ...localeRedirects(),
     ];
   },
   async headers() {
