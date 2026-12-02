@@ -1,7 +1,7 @@
 import { Coins } from "lucide-react";
 import { ClaimRouteShell } from "@medialane/ui";
 import { ClaimGate } from "@/components/claim/claim-gate";
-import { ClaimCollectionPanel } from "@medialane/ui";
+import { ClaimCoinPanel } from "@medialane/ui";
 import { PageAside } from "@medialane/ui/page-aside";
 import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
@@ -25,7 +25,7 @@ export default function MemecoinClaimPage() {
       aside={<PageAside kind="claimMemecoin" />}
     >
       <ClaimGate>
-        <ClaimCollectionPanel kind="coin" />
+        <ClaimCoinPanel />
       </ClaimGate>
     </ClaimRouteShell>
   );

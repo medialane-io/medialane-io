@@ -10,7 +10,7 @@ describe("the cards on the claims page", () => {
     expect(cards.map((c) => c.key)).toEqual([
       "claim-airdrop",
       "claim-username",
-      "claim-collection",
+      "add-collection",
       "claim-collection-name",
       "claim-memecoin",
     ]);
