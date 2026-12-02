@@ -16,6 +16,7 @@ const securityHeaderList = securityHeaders({
 const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["@medialane/ui"],
+    globalNotFound: true,
   },
   async rewrites() {
     return {
