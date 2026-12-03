@@ -21,7 +21,7 @@ function OptionButton({
   onClick,
 }: {
   title: string;
-  description: string;
+  description?: string;
   primary?: boolean;
   busy?: boolean;
   disabled?: boolean;
@@ -33,7 +33,7 @@ function OptionButton({
       variant={primary ? "default" : "soft"}
       className="h-auto w-full justify-start whitespace-normal px-4 py-3 text-left"
       aria-labelledby={`${id}-title`}
-      aria-describedby={`${id}-description`}
+      aria-describedby={description ? `${id}-description` : undefined}
       disabled={disabled}
       onClick={onClick}
     >
@@ -41,9 +41,11 @@ function OptionButton({
         <span id={`${id}-title`} className="text-sm font-medium">
           {title}
         </span>
-        <span id={`${id}-description`} className="text-xs font-normal opacity-80">
-          {description}
-        </span>
+        {description && (
+          <span id={`${id}-description`} className="text-xs font-normal opacity-80">
+            {description}
+          </span>
+        )}
       </span>
       {busy && <Loader2 className="h-4 w-4 shrink-0 animate-spin" />}
     </Button>
@@ -127,41 +129,40 @@ export function NewBrowserWallet({
     );
   }
 
-  const ready = mine && status?.state === "ready";
-  const waitingUntil = mine && status?.state === "waiting" ? status.readyAt : null;
-  const emailDescription = waitingUntil
-    ? t("Account will be available on {value}.", { value: intl.date(waitingUntil * 1000, { month: "short", day: "numeric" }) })
-    : status && status.state !== "none"
-      ? t("Replaces the recovery already started.")
-      : t.plural("Available in {count} day.", "Available in {count} days.", waitDays);
+  const linking = mine && status ? status : null;
+  const linked = linking?.state === "ready";
+  const readyOn = linking?.readyAt ? intl.date(linking.readyAt * 1000, { month: "short", day: "numeric" }) : null;
 
   return (
     <div className="w-full space-y-6">
-      <AccountHeading title={welcome} description={t("Choose how to open the account on this device.")} />
+      <AccountHeading title={welcome} description={linking ? undefined : t("Link this device to the account.")} />
+      {linking && (
+        <div className="space-y-1 rounded-xl border border-border px-4 py-3 text-sm">
+          <p>
+            <span className="font-medium">{t("Linking by email")}</span>
+            <span className="text-muted-foreground"> · {linked || !readyOn ? t("ready") : t("ready {value}", { value: readyOn })}</span>
+          </p>
+          {!linked && <p className="text-xs text-muted-foreground">{t("An email arrives when it's ready.")}</p>}
+        </div>
+      )}
       <div className="space-y-2.5">
-        {ready && (
+        {linked ? (
+          <OptionButton primary title={t("Continue")} busy={busy} disabled={busy} onClick={recovery.finish} />
+        ) : (
           <OptionButton
             primary
-            title={t("Finish recovery")}
-            description={t("Moves the account's key to this browser. Keys in other browsers stop working.")}
-            busy={busy}
+            title={t("Use recovery key")}
+            description={linking ? undefined : t("Links right away")}
             disabled={busy}
-            onClick={recovery.finish}
+            onClick={() => setView("key")}
           />
         )}
-        <OptionButton
-          primary={!ready}
-          title={t("Use recovery key")}
-          description={t("Opens right away.")}
-          disabled={busy}
-          onClick={() => setView("key")}
-        />
-        {ready ? null : status?.enabled ? (
+        {linking ? null : status?.enabled ? (
           <OptionButton
-            title={t("Recover with email")}
-            description={emailDescription}
+            title={t("Link by email")}
+            description={t.plural("Takes {count} day", "Takes {count} days", waitDays)}
             busy={busy}
-            disabled={busy || waitingUntil !== null}
+            disabled={busy}
             onClick={recovery.start}
           />
         ) : (
@@ -171,13 +172,8 @@ export function NewBrowserWallet({
             onClick={() => setView("new-wallet")}
           />
         )}
-        <OptionButton
-          title={t("Use a different email")}
-          description={t("Sign in with another address.")}
-          disabled={busy}
-          onClick={onUseAnotherEmail}
-        />
-        <OptionButton title={t("Contact support")} description={t("General help.")} disabled={busy} onClick={() => setView("support")} />
+        <OptionButton title={t("Use a different email")} disabled={busy} onClick={onUseAnotherEmail} />
+        <OptionButton title={t("Contact support")} disabled={busy} onClick={() => setView("support")} />
       </div>
       {error && <p className="text-sm text-destructive">{error}</p>}
     </div>

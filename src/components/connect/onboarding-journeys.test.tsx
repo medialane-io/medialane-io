@@ -4,7 +4,7 @@ import { MedialaneApiError } from "@medialane/sdk";
 import { mockForThisFile } from "../../../test/mock-for-this-file";
 
 const RECOVERY_KEY_OPTION = "Use recovery key";
-const EMAIL_OPTION = "Recover with email";
+const EMAIL_OPTION = "Link by email";
 const SUPPORT_OPTION = "Contact support";
 const NEW_WALLET_LINK = "Start a new wallet";
 const WALLET = "0x01575d29b83d7828cd1d833ef785083b809adeb187b6ac14aab21db568f2bf02";
@@ -429,9 +429,7 @@ describe("recovering by email on a new browser", () => {
     session = { email: "new-browser@example.com", walletAddress: WALLET };
     await enterEmail("new-browser@example.com");
     await enterCode();
-    await waitFor(() => {
-      screen.getByRole("button", { name: RECOVERY_KEY_OPTION });
-    });
+    await waitFor(() => screen.getByRole("button", { name: SUPPORT_OPTION }));
   };
 
   test("a wallet that has not turned recovery on offers a recovery key or a new wallet", async () => {
@@ -448,7 +446,7 @@ describe("recovering by email on a new browser", () => {
   test("a wallet that has turned recovery on offers the recovery key and recovery by email, with the wait shown before it starts", async () => {
     getRecovery.mockImplementation(async () => ON);
     await reachRecoveryStep();
-    await waitFor(() => screen.getByText("Available in 7 days."));
+    await waitFor(() => screen.getByText("Takes 7 days"));
     expect(screen.getByRole("button", { name: EMAIL_OPTION })).toBeTruthy();
     expect(screen.getByRole("button", { name: RECOVERY_KEY_OPTION })).toBeTruthy();
     expect(screen.getByRole("button", { name: SUPPORT_OPTION })).toBeTruthy();
@@ -457,16 +455,15 @@ describe("recovering by email on a new browser", () => {
     expect(startRecovery).not.toHaveBeenCalled();
   });
 
-  test("starting it keeps this browser's new key aside, shows the wait among the other options, and finishes nothing yet", async () => {
+  test("starting it keeps this browser's new key aside, shows the wait as status with only working actions, and finishes nothing yet", async () => {
     getRecovery.mockImplementation(async () => ON);
     startRecovery.mockImplementation(async () => ({ ...ON, state: "waiting", readyAt: 1_900_000_000, newOwnerGuid: real.starknet.computeOwnerGuid("0x222") }));
     await reachRecoveryStep();
     await click(await waitFor(() => screen.getByRole("button", { name: EMAIL_OPTION })));
-    await waitFor(() => expect(screen.getByText(/^Account will be available on /)).toBeTruthy());
-    expect((screen.getByRole("button", { name: EMAIL_OPTION }) as HTMLButtonElement).disabled).toBe(true);
-    for (const option of [RECOVERY_KEY_OPTION, "Use a different email", SUPPORT_OPTION]) {
-      expect((screen.getByRole("button", { name: option }) as HTMLButtonElement).disabled).toBe(false);
-    }
+    await waitFor(() => expect(screen.getByText("Linking by email")).toBeTruthy());
+    expect(screen.getByText(/· ready \S/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: EMAIL_OPTION })).toBeNull();
+    expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual([RECOVERY_KEY_OPTION, "Use a different email", SUPPORT_OPTION]);
     expect(startRecovery).toHaveBeenCalledWith({ newOwnerPubkey: "0x222" });
     expect(real.client.ownerStore.loadRecovery()?.address).toBe(WALLET);
     expect(real.client.ownerStore.load()).toBeNull();
@@ -483,12 +480,12 @@ describe("recovering by email on a new browser", () => {
     expect(screen.getByRole("button", { name: EMAIL_OPTION })).toBeTruthy();
   });
 
-  test("when the wait is over, finishing is one option among the others and finishes the recovery", async () => {
+  test("when the wait is over, Continue finishes the link and the other actions stay", async () => {
     real.client.ownerStore.saveRecovery({ credentialId: "c", ownerPubKey: "0x222", address: WALLET, iv: "i", ciphertext: "x" });
     getRecovery.mockImplementation(async () => ({ ...ON, state: "ready", readyAt: 1_800_000_000, newOwnerGuid: real.starknet.computeOwnerGuid("0x222") }));
     await reachRecoveryStep();
-    const finish = await waitFor(() => screen.getByRole("button", { name: "Finish recovery" }));
-    for (const option of [RECOVERY_KEY_OPTION, "Use a different email", SUPPORT_OPTION]) expect(screen.getByRole("button", { name: option })).toBeTruthy();
+    const finish = await waitFor(() => screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Continue", "Use a different email", SUPPORT_OPTION]);
     expect(completeRecovery).not.toHaveBeenCalled();
     await click(finish);
     await waitFor(() => expect(done).toEqual([{ celebrated: false }]));
@@ -500,6 +497,6 @@ describe("recovering by email on a new browser", () => {
     getRecovery.mockImplementation(async () => ({ ...ON, state: "waiting", readyAt: 1_900_000_000, newOwnerGuid: real.starknet.computeOwnerGuid("0x777") }));
     await reachRecoveryStep();
     expect(await waitFor(() => screen.getByRole("button", { name: EMAIL_OPTION }))).toBeTruthy();
-    expect(screen.getByText("Replaces the recovery already started.")).toBeTruthy();
+    expect(screen.queryByText("Linking by email")).toBeNull();
   });
 });
