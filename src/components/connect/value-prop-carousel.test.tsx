@@ -9,30 +9,29 @@ afterEach(() => cleanup());
 
 const LABELS = [
   "Own your NFTs",
-  "Create freely",
-  "Get rewarded",
-  "Sign in with a glance",
-  "Free to mint",
+  "Privacy by design",
   "Self custody",
+  "Worldwide protection",
+  "Asset provenance",
+  "Censorship resistant",
+  "Create freely",
+  "Free to mint",
+  "Get rewarded",
   "Global markets",
   "Immutable contracts",
-  "Worldwide protection",
-  "Censorship resistant",
   "Sponsored transactions",
   "Remix",
   "Limited Edition NFTs",
   "Creator's Fund",
-  "Asset provenance",
   "Creator Launchpad",
   "NFT Marketplace",
 ];
 
-test("renders all 17 value props in the primary track", () => {
+test("renders all 17 value props in order in the primary track", () => {
   const { getByTestId } = render(<ValuePropCarousel />);
   const primary = getByTestId("value-prop-track-primary");
-  for (const label of LABELS) {
-    expect(within(primary).getByText(label)).toBeTruthy();
-  }
+  const shown = Array.from(primary.querySelectorAll("span")).map((span) => span.textContent);
+  expect(shown).toEqual(LABELS);
 });
 
 test("duplicates the track for a seamless loop", () => {

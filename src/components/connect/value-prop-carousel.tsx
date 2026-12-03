@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  Award, Pencil, Trophy, ScanFace, Sparkles, KeyRound, Globe, Lock,
+  Award, Pencil, Trophy, EyeOff, Sparkles, KeyRound, Globe, Lock,
   ShieldCheck, Radio, Zap, Shuffle, Package, Gem, Fingerprint, Rocket,
   ShoppingBag, type LucideIcon,
 } from "lucide-react";
@@ -10,20 +10,20 @@ import { msg, useT } from "@medialane/ui/i18n";
 
 const VALUE_PROPS: { label: string; icon: LucideIcon }[] = [
   { label: msg("Own your NFTs"), icon: Award },
-  { label: msg("Create freely"), icon: Pencil },
-  { label: msg("Get rewarded"), icon: Trophy },
-  { label: msg("Sign in with a glance"), icon: ScanFace },
-  { label: msg("Free to mint"), icon: Sparkles },
+  { label: msg("Privacy by design"), icon: EyeOff },
   { label: msg("Self custody"), icon: KeyRound },
+  { label: msg("Worldwide protection"), icon: ShieldCheck },
+  { label: msg("Asset provenance"), icon: Fingerprint },
+  { label: msg("Censorship resistant"), icon: Radio },
+  { label: msg("Create freely"), icon: Pencil },
+  { label: msg("Free to mint"), icon: Sparkles },
+  { label: msg("Get rewarded"), icon: Trophy },
   { label: msg("Global markets"), icon: Globe },
   { label: msg("Immutable contracts"), icon: Lock },
-  { label: msg("Worldwide protection"), icon: ShieldCheck },
-  { label: msg("Censorship resistant"), icon: Radio },
   { label: msg("Sponsored transactions"), icon: Zap },
   { label: msg("Remix"), icon: Shuffle },
   { label: msg("Limited Edition NFTs"), icon: Package },
   { label: msg("Creator's Fund"), icon: Gem },
-  { label: msg("Asset provenance"), icon: Fingerprint },
   { label: msg("Creator Launchpad"), icon: Rocket },
   { label: msg("NFT Marketplace"), icon: ShoppingBag },
 ];
