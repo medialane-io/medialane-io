@@ -15,8 +15,9 @@ const STEP_LABEL: Record<DeploymentStep, string> = {
   deploying: msg("Setting up the wallet…"),
 };
 
-const WARNING =
-  "Replaces the active wallet.";
+export const REPLACE_WALLET_WARNING = msg(
+  "Creates a new wallet and switches to it. Save your recovery key first, or you may lose access to this wallet and its assets.",
+);
 
 interface ReplaceWalletDialogProps {
   open: boolean;
@@ -64,7 +65,7 @@ export function ReplaceWalletDialog({ open, onOpenChange }: ReplaceWalletDialogP
         {...(step ? { hideClose: true } : {})}
       >
         <DialogTitle className="sr-only">{t("Generate new wallet")}</DialogTitle>
-        <DialogDescription className="sr-only">{newAddress ? t("Account secured with a new contract onchain") : WARNING}</DialogDescription>
+        <DialogDescription className="sr-only">{newAddress ? t("Account secured with a new contract onchain") : REPLACE_WALLET_WARNING}</DialogDescription>
 
         {newAddress ? (
           <div className="flex flex-col items-center gap-5 p-6 py-8">
@@ -91,7 +92,7 @@ export function ReplaceWalletDialog({ open, onOpenChange }: ReplaceWalletDialogP
               <p aria-hidden className="text-xl font-bold">{t("Generate new wallet")}</p>
             </div>
             <MarketplaceConfirmStep
-              description={WARNING}
+              description={REPLACE_WALLET_WARNING}
               error={error}
               secondaryLabel={t("Cancel")}
               onSecondary={close}
