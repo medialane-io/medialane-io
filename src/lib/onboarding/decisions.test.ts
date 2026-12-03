@@ -71,6 +71,21 @@ describe("the wallet step for a signed-in user", () => {
     });
   });
 
+  test("a new wallet this browser started and the account already uses is finished, not sent to recovery", () => {
+    expect(walletStep({ walletAddress: WALLET, needsKeySetup: false }, onWallet("0x1234"), WALLET)).toEqual({
+      type: "wallet-setup",
+    });
+    expect(walletStep({ walletAddress: WALLET, needsKeySetup: false }, null, WALLET)).toEqual({ type: "wallet-setup" });
+  });
+
+  test("a new wallet this browser started that the account does not use changes nothing", () => {
+    expect(walletStep({ walletAddress: WALLET, needsKeySetup: false }, null, "0x1234")).toEqual({
+      type: "restore-key",
+      walletAddress: WALLET,
+    });
+    expect(walletStep({ walletAddress: WALLET, needsKeySetup: false }, onWallet(WALLET), "0x1234")).toEqual({ type: "finish" });
+  });
+
   test("a wallet that still has the platform's provisioning key needs the user's own key first (a provisioned user)", () => {
     expect(walletStep({ walletAddress: WALLET, needsKeySetup: true }, null)).toEqual({
       type: "key-setup",
