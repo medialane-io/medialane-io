@@ -40,7 +40,7 @@ export default function WalletSettingsPage() {
                   <p className="text-sm text-muted-foreground">
                     {t("This is your unique onchain address on Starknet.")}
                   </p>
-                  <AddressDisplay address={address} chars={33} showCopy className="break-all" />
+                  <AddressDisplay address={address} full showCopy className="break-all" />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -86,12 +86,7 @@ export default function WalletSettingsPage() {
             title={t("Generate new wallet")}
             description={t(REPLACE_WALLET_WARNING)}
           >
-            <Button
-              onClick={() => setReplaceOpen(true)}
-              variant="ghost"
-              size="sm"
-              className="border border-destructive/50 text-destructive hover:bg-destructive/10 hover:text-destructive"
-            >
+            <Button onClick={() => setReplaceOpen(true)} variant="destructive-outline" size="sm">
               {t("Generate a new wallet")}
             </Button>
           </AccountSection>

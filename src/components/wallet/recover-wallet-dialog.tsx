@@ -22,8 +22,9 @@ const STEP_LABEL: Record<Step, string> = {
   securing: msg("Setting up the wallet…"),
 };
 
-const WARNING =
-  "Replaces the active wallet.";
+const WARNING = msg(
+  "Switches to the wallet from this key. Save your current recovery key first, or you may lose access to this wallet and its assets.",
+);
 
 interface RecoverWalletDialogProps {
   open: boolean;
@@ -100,7 +101,7 @@ export function RecoverWalletDialog({ open, onOpenChange }: RecoverWalletDialogP
       >
         <DialogTitle className="sr-only">{t("Recover with your key")}</DialogTitle>
         <DialogDescription className="sr-only">
-          {recoveredAddress ? t("Account secured with the recovered wallet") : WARNING}
+          {recoveredAddress ? t("Account secured with the recovered wallet") : t(WARNING)}
         </DialogDescription>
 
         {recoveredAddress ? (
@@ -112,7 +113,7 @@ export function RecoverWalletDialog({ open, onOpenChange }: RecoverWalletDialogP
               <p className="text-xl font-bold">{t("Wallet recovered")}</p>
               <p className="text-sm text-muted-foreground">{t("Account secured with the recovered wallet")}</p>
             </div>
-            <AddressDisplay address={recoveredAddress} chars={33} showCopy className="break-all text-xs" />
+            <AddressDisplay address={recoveredAddress} full showCopy className="break-all text-xs" />
             <Button className="w-full h-11" onClick={close}>
               {t("Done")}
             </Button>
@@ -140,11 +141,11 @@ export function RecoverWalletDialog({ open, onOpenChange }: RecoverWalletDialogP
                     className="font-mono text-xs"
                   />
                   {preview ? (
-                    <AddressDisplay address={preview.walletAddress} chars={33} className="break-all text-xs" />
+                    <AddressDisplay address={preview.walletAddress} full className="break-all text-xs" />
                   ) : null}
                 </div>
               }
-              description={WARNING}
+              description={t(WARNING)}
               error={error}
               secondaryLabel={t("Cancel")}
               onSecondary={close}
