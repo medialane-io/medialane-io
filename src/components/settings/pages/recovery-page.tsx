@@ -1,15 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { AccountSection, ExportKeySection } from "@medialane/ui";
+import { AccountSection } from "@medialane/ui";
+import Link from "@medialane/ui/link";
 import { Button } from "@medialane/ui/button";
 import { KeyRound, LifeBuoy, LogIn } from "lucide-react";
 import { RecoverySection } from "@/components/settings/recovery-section";
 import { SettingsGate, SettingsPage } from "@/components/settings/settings-page";
 import { RecoverWalletDialog } from "@/components/wallet/recover-wallet-dialog";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
-import { unlockOwnerKey } from "@/lib/wallet/passkey";
-import { loadSealedOwner } from "@/lib/wallet/store";
 import { useT } from "@medialane/ui/i18n";
 
 export default function RecoverySettingsPage() {
@@ -27,13 +26,12 @@ export default function RecoverySettingsPage() {
           {address ? (
             <AccountSection
               icon={KeyRound}
-              title={t("Your wallet key")}
-              description={t("Save a copy to backup and secure this wallet")}
+              title={t("Recovery key")}
+              description={t("Save this recovery key to back up and recover your Media Wallet on another device.")}
             >
-              <ExportKeySection
-                loadSealed={loadSealedOwner}
-                unlock={unlockOwnerKey}
-              />
+              <Button asChild variant="soft" size="sm">
+                <Link href="/settings/wallet">{t("Show recovery key")}</Link>
+              </Button>
             </AccountSection>
           ) : null}
           <AccountSection

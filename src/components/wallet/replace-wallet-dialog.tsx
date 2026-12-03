@@ -65,7 +65,7 @@ export function ReplaceWalletDialog({ open, onOpenChange }: ReplaceWalletDialogP
         {...(step ? { hideClose: true } : {})}
       >
         <DialogTitle className="sr-only">{t("Generate new wallet")}</DialogTitle>
-        <DialogDescription className="sr-only">{newAddress ? t("Account secured with a new contract onchain") : REPLACE_WALLET_WARNING}</DialogDescription>
+        <DialogDescription className="sr-only">{newAddress ? t("Account secured with a new contract onchain") : t(REPLACE_WALLET_WARNING)}</DialogDescription>
 
         {newAddress ? (
           <div className="flex flex-col items-center gap-5 p-6 py-8">
@@ -76,7 +76,7 @@ export function ReplaceWalletDialog({ open, onOpenChange }: ReplaceWalletDialogP
               <p className="text-xl font-bold">{t("New wallet active")}</p>
               <p className="text-sm text-muted-foreground">{t("Account secured with a new contract onchain")}</p>
             </div>
-            <AddressDisplay address={newAddress} chars={33} showCopy className="break-all text-xs" />
+            <AddressDisplay address={newAddress} full showCopy className="break-all text-xs" />
             <Button className="w-full h-11" onClick={close}>
               {t("Done")}
             </Button>
@@ -92,7 +92,7 @@ export function ReplaceWalletDialog({ open, onOpenChange }: ReplaceWalletDialogP
               <p aria-hidden className="text-xl font-bold">{t("Generate new wallet")}</p>
             </div>
             <MarketplaceConfirmStep
-              description={REPLACE_WALLET_WARNING}
+              description={t(REPLACE_WALLET_WARNING)}
               error={error}
               secondaryLabel={t("Cancel")}
               onSecondary={close}
