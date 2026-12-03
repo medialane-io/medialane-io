@@ -49,11 +49,11 @@ export default function EmailSettingsPage() {
 
   return (
     <SettingsGate>
-      <SettingsPage title={t("Email")} subtitle={t("Used for account notices and signing back in.")} icon={<Mail className="h-4 w-4 text-white" />}>
+      <SettingsPage title={t("Email")} subtitle={t("Used only for account notices and signing back in.")} icon={<Mail className="h-4 w-4 text-white" />}>
         <AccountSection
           icon={Mail}
           title={t("Email")}
-          description={t("Used for account notices and signing back in.")}
+          description={t("Used only for account notices and signing back in.")}
         >
           {editOpen ? (
             <div className="space-y-3">
