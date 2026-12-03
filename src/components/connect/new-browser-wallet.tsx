@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Clock, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { useSession } from "@medialane/ui/utils/use-session";
 import { useFormat, useT } from "@medialane/ui/i18n";
@@ -82,42 +82,6 @@ export function NewBrowserWallet({
     );
   }
 
-  if (mine && status?.state === "ready") {
-    return (
-      <div className="w-full space-y-6">
-        <AccountHeading title={t("Account ready")} />
-        <div className="space-y-3">
-          <Button size="lg" onClick={recovery.finish} disabled={busy} className="w-full">
-            {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {t("Open account")}
-          </Button>
-          {error && <p className="text-sm text-destructive">{error}</p>}
-        </div>
-      </div>
-    );
-  }
-
-  if (mine && status?.readyAt) {
-    return (
-      <div className="w-full space-y-6">
-        <AccountHeading
-          icon={<Clock />}
-          title={t("Recovery started")}
-          description={t("Account will be available on {value}.", {
-            value: intl.date(status.readyAt * 1000, { month: "short", day: "numeric" }),
-          })}
-        />
-        <div className="space-y-3 text-center text-sm text-muted-foreground">
-          <p>{t("Medialane accounts are smart contracts only their holders can access.")}</p>
-          <p>
-            {t.plural("A {count}-day wait keeps every recovery secure.", "A {count}-day wait keeps every recovery secure.", waitDays)}{" "}
-            {t("An email arrives when the account is ready.")}
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   if (view === "support") {
     return (
       <div className="w-full space-y-6">
@@ -163,8 +127,11 @@ export function NewBrowserWallet({
     );
   }
 
-  const emailDescription =
-    status && status.state !== "none"
+  const ready = mine && status?.state === "ready";
+  const waitingUntil = mine && status?.state === "waiting" ? status.readyAt : null;
+  const emailDescription = waitingUntil
+    ? t("Account will be available on {value}.", { value: intl.date(waitingUntil * 1000, { month: "short", day: "numeric" }) })
+    : status && status.state !== "none"
       ? t("Replaces the recovery already started.")
       : t.plural("Available in {count} day.", "Available in {count} days.", waitDays);
 
@@ -172,19 +139,29 @@ export function NewBrowserWallet({
     <div className="w-full space-y-6">
       <AccountHeading title={welcome} description={t("Choose how to open the account on this device.")} />
       <div className="space-y-2.5">
+        {ready && (
+          <OptionButton
+            primary
+            title={t("Finish recovery")}
+            description={t("Moves the account's key to this browser. Keys in other browsers stop working.")}
+            busy={busy}
+            disabled={busy}
+            onClick={recovery.finish}
+          />
+        )}
         <OptionButton
-          primary
+          primary={!ready}
           title={t("Use recovery key")}
           description={t("Opens right away.")}
           disabled={busy}
           onClick={() => setView("key")}
         />
-        {status?.enabled ? (
+        {ready ? null : status?.enabled ? (
           <OptionButton
             title={t("Recover with email")}
             description={emailDescription}
             busy={busy}
-            disabled={busy}
+            disabled={busy || waitingUntil !== null}
             onClick={recovery.start}
           />
         ) : (
