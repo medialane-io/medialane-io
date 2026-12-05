@@ -322,7 +322,7 @@ const pt: Catalog = {
   "Existing Memecoin on Medialane": "Memecoin existente na Medialane",
   "Tell the world about yourself and what you create…": "Conte ao mundo quem você é e o que você cria…",
   "Own your NFTs": "Seus NFTs são seus",
-  "An email arrives when it's ready.": "Um e-mail chega quando estiver pronto.",
+  "We'll email you when this device is linked.": "Vamos te enviar um e-mail quando este dispositivo estiver vinculado.",
   "Link by email": "Vincular por e-mail",
   "Link this device to the account.": "Vincule este dispositivo à conta.",
   "Linking by email": "Vinculando por e-mail",
