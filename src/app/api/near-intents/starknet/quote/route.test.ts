@@ -51,9 +51,9 @@ test("a preview asks for STRK on Starknet for the account and returns only the p
 });
 
 test("without preview it returns the deposit address and a time to send by, 3 hours away", async () => {
-  near = () => Response.json({ quote: { amountInFormatted: "0.5", amountOutFormatted: "1", amountOutUsd: "1", depositAddress: "bc1qexample", deadline: "2026-12-06T22:00:00.000Z" } });
+  near = () => Response.json({ quote: { amountInFormatted: "0.5", amountOutFormatted: "1", amountOutUsd: "1", depositAddress: "bc1qexample", deadline: "2099-01-04T00:00:00.000Z" } });
   const res = await post({ ...request, coin: "btc-bitcoin", amount: "0.5", preview: false });
-  expect(await res.json()).toEqual({ amountIn: "0.5", strk: "1", usd: "1", depositAddress: "bc1qexample", sendBy: "2026-12-06T22:00:00.000Z" });
+  expect(await res.json()).toEqual({ amountIn: "0.5", strk: "1", usd: "1", depositAddress: "bc1qexample", sendBy: calls[0]!.body.deadline });
   expect(calls[0]!.body.dry).toBe(false);
   expect(calls[0]!.body.amount).toBe("50000000");
   const wait = Date.parse(String(calls[0]!.body.deadline)) - Date.now();

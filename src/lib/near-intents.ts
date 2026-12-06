@@ -30,7 +30,7 @@ export function parseNearIntentsStarknetQuoteRequest(body: unknown): NearIntents
 interface NearIntentsBody {
   message?: string;
   status?: string;
-  quote?: { amountInFormatted: string; amountOutFormatted: string; amountOutUsd: string; depositAddress?: string; deadline?: string };
+  quote?: { amountInFormatted: string; amountOutFormatted: string; amountOutUsd: string; depositAddress?: string };
 }
 
 /** NEAR Intents' 1Click API. The key is optional and lowers its fee; nothing about the visitor goes along. */
@@ -54,6 +54,9 @@ export type NearIntentsStarknetRefusal = { problem: NearIntentsStarknetProblem; 
 /** A price for sending a coin from another network and receiving STRK; with a deposit address unless `preview`. */
 export async function nearIntentsStarknetQuote(request: NearIntentsStarknetQuoteRequest): Promise<NearIntentsStarknetQuote | NearIntentsStarknetRefusal> {
   const coin = NEAR_INTENTS_STARKNET_COINS.find((option) => option.id === request.coin)!;
+  // NEAR Intents converts what arrives by then and refunds what arrives later. The
+  // deadline it answers with is 3 days later, when the address stops working.
+  const sendBy = new Date(Date.now() + SEND_WITHIN_MS).toISOString();
   const { ok, body } = await nearIntents("/quote", {
     method: "POST",
     body: JSON.stringify({
@@ -68,7 +71,7 @@ export async function nearIntentsStarknetQuote(request: NearIntentsStarknetQuote
       refundType: "ORIGIN_CHAIN",
       recipient: request.address,
       recipientType: "DESTINATION_CHAIN",
-      deadline: new Date(Date.now() + SEND_WITHIN_MS).toISOString(),
+      deadline: sendBy,
     }),
   });
 
@@ -82,12 +85,12 @@ export async function nearIntentsStarknetQuote(request: NearIntentsStarknetQuote
     return { problem: "unavailable" };
   }
 
-  const { amountInFormatted, amountOutFormatted, amountOutUsd, depositAddress, deadline } = body.quote;
+  const { amountInFormatted, amountOutFormatted, amountOutUsd, depositAddress } = body.quote;
   return {
     amountIn: amountInFormatted,
     strk: amountOutFormatted,
     usd: amountOutUsd,
-    ...(request.preview ? {} : { depositAddress, sendBy: deadline }),
+    ...(request.preview ? {} : { depositAddress, sendBy }),
   };
 }
 
