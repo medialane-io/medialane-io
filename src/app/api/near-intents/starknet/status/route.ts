@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
-/** "Receive with NEAR Intents": how the transfer sent to `depositAddress` is going. */
+/** "Ramp funds with NEAR Intents": how the transfer sent to `depositAddress` is going. */
 export async function GET(req: Request): Promise<Response> {
   const depositAddress = new URL(req.url).searchParams.get("depositAddress");
   if (!depositAddress) return new Response(null, { status: 400 });

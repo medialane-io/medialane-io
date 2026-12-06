@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
-/** "Receive with NEAR Intents": what arrives in STRK and, without `preview`, the address to send to. */
+/** "Ramp funds with NEAR Intents": what arrives in STRK and, without `preview`, the address to send to. */
 export async function POST(req: Request): Promise<Response> {
   if (!isSameOrigin(req)) return new Response(null, { status: 403 });
   const request = parseNearIntentsStarknetQuoteRequest(await req.json().catch(() => null));
