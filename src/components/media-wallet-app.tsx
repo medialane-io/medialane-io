@@ -25,6 +25,7 @@ const STARKNET_FUNDING: StarknetFundingOptions = {
     ? { hostApiKey: RAMP_HOST_API_KEY, hostAppName: "Medialane", hostLogoUrl: `${APP_URL}/android-chrome-512x512.png` }
     : null,
   layerswapStarknet: true,
+  nearIntentsStarknetApi: "/api/near-intents/starknet",
 };
 
 function useAccountEmail(): string | null {
