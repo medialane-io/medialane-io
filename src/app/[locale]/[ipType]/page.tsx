@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { IP_TYPE_DATA, IP_TYPE_DATA_MAP } from "@medialane/ui";
 import { IpTypePageClient } from "./ip-type-page-client";
-import { alternates } from "@/lib/seo";
+import { alternates, pageTranslator } from "@/lib/seo";
+import { msg } from "@medialane/ui/i18n";
 
 interface Props {
   params: Promise<{ ipType: string; locale: string }>;
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const config = IP_TYPE_DATA_MAP[ipType];
   if (!config) return {};
   const title = config.label;
-  const description = `Browse all ${config.label} digital assets indexed on Medialane — Creator Launchpad + NFT Marketplace.`;
+  const t = await pageTranslator(locale);
+  const description = t(msg("Discover {type} from creators, each work with its license and ownership history."), { type: t(config.label) });
   return {
     title,
     description,

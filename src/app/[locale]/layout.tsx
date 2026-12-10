@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Inter, Urbanist } from "next/font/google";
 import { Providers } from "./providers";
 import { JsonLd } from "@medialane/ui/json-ld";
-import { APP_URL, defaultRobots } from "@/lib/seo";
+import { APP_URL, defaultRobots, ogLocale } from "@/lib/seo";
 
 import "@medialane/ui/styles";
 import "./globals.css";
@@ -17,12 +17,12 @@ const urbanist = Urbanist({ subsets: ["latin"], display: "swap", variable: "--fo
 const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: "Medialane — Creator Launchpad & NFT Marketplace",
+    default: "Medialane Creator Launchpad & NFT Marketplace",
     template: "%s | Medialane",
   },
   description:
-    msg("Launch and collect NFTs."),
-  keywords: ["NFT", "IP", "Launchpad", "Starknet", "Creator", "Marketplace"],
+    msg("Create and trade digital assets with privacy by design. Creators and owners receive 99% of every sale."),
+  keywords: ["NFT", "Launchpad", "Creator", "Marketplace"],
   authors: [{ name: "Medialane" }],
   icons: {
     icon: [
@@ -38,7 +38,7 @@ const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     title: "Medialane",
-    description: msg("Creator launchpad & IP marketplace on Starknet"),
+    description: msg("Create and trade digital assets with privacy by design. Creators and owners receive 99% of every sale."),
     siteName: "Medialane",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Medialane" }],
   },
@@ -93,7 +93,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t(metadata.description as string),
     openGraph: {
       ...metadata.openGraph,
-      locale: locale === "en" ? "en_US" : locale,
+      locale: ogLocale(locale),
       description: t(metadata.openGraph?.description as string),
     },
   };

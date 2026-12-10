@@ -11,6 +11,7 @@ export const generateMetadata = pageMetadata({
   path: "/settings",
   title,
   description,
+  robots: { index: false, follow: false },
 });
 
 export default async function SettingsPage({

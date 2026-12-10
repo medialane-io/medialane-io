@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { alternates, buildSocialMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { alternates, buildSocialMetadata, buildBreadcrumbJsonLd, socialPage, pageTranslator } from "@/lib/seo";
+import { msg } from "@medialane/ui/i18n";
 import { JsonLd } from "@medialane/ui/json-ld";
 import AccountPageClient from "./account-page-client";
 
@@ -17,13 +18,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { address, locale } = await params;
   const short = `${address.slice(0, 8)}…${address.slice(-6)}`;
   const title = `${short} | Profile`;
-  const description = `View digital assets, listings, and onchain activity for ${short} on Medialane.`;
+  const t = await pageTranslator(locale);
+  const description = t(msg("See the digital assets and listings of {address}."), { address: short });
 
   return {
     title,
     description,
     alternates: alternates(`/account/${address}`, locale),
-    ...buildSocialMetadata({ title, description }),
+    ...buildSocialMetadata({ title, description, ...socialPage(`/account/${address}`, locale) }),
   };
 }
 

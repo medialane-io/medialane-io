@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
-import { withLocale } from "@medialane/ui/i18n";
+import { msg, withLocale } from "@medialane/ui/i18n";
 import type { Metadata } from "next";
 import { JsonLd } from "@medialane/ui/json-ld";
 import { fetchCreatorProfile, ipfsToHttpServer } from "@/lib/api-server";
-import { absoluteUrl, alternates, truncateDescription, buildSocialMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { absoluteUrl, alternates, truncateDescription, buildSocialMetadata, buildBreadcrumbJsonLd, socialPage, NOT_IN_SEARCH, pageTranslator } from "@/lib/seo";
 import CreatorUsernamePageClient from "./creator-username-client";
 import { profileIdentity } from "@medialane/ui";
 
@@ -24,17 +24,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: `${address.slice(0, 8)}…` };
   }
 
-  const profile = await fetchCreatorProfile(address);
+  const [profile, t] = await Promise.all([fetchCreatorProfile(address), pageTranslator(locale)]);
   const { identity: name } = profileIdentity({
     username: profile?.username ?? address,
     name: profile?.name,
     walletAddress: profile?.walletAddress,
   });
-  const bio = profile?.bio ?? `Profile for ${name} on Medialane.`;
+  const bio = profile?.bio ?? t(msg("See what {name} creates and collects."), { name });
   const description = truncateDescription(bio);
   const path = `/creator/${address}`;
   const imageUrl = profile?.avatarImage ? ipfsToHttpServer(profile.avatarImage) : undefined;
-  const social = buildSocialMetadata({ title: name, description, imageUrl, imageAlt: name });
+  const social = buildSocialMetadata({ title: name, description, imageUrl, imageAlt: name, ...socialPage(path, locale) });
 
   return {
     title: name,
@@ -42,6 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: alternates(path, locale),
     ...social,
     openGraph: { ...social.openGraph, type: "profile" },
+    ...(profile === null && NOT_IN_SEARCH),
   };
 }
 
@@ -58,7 +59,7 @@ export default async function CreatorPage({ params }: Props) {
     name: profile?.name,
     walletAddress: profile?.walletAddress,
   });
-  const bio = profile?.bio ?? `Profile for ${name} on Medialane.`;
+  const bio = profile?.bio ?? `See what ${name} creates and collects.`;
   const path = `/creator/${address}`;
   const image = ipfsToHttpServer(profile?.avatarImage || "");
   const sameAs = [profile?.websiteUrl, profile?.twitterUrl].filter(Boolean);

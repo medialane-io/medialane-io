@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
 const title = msg("IP Club");
-const description = msg("Create memberships that give your community access to the benefits you offer.");
+const description = msg("Run a membership for your community. Members get your benefits and the member list stays private.");
 
 export const generateMetadata = pageMetadata({
   path: "/launchpad/club",
