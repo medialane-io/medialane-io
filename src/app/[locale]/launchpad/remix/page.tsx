@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
 const title = msg("NFT Remix | Launchpad");
-const description = msg("Create a new NFT from an existing one, with its own license and recorded credit to the original.");
+const description = msg("Create a new work from an existing one. It gets its own license and credits the original creator.");
 
 export const generateMetadata = pageMetadata({
   path: "/launchpad/remix",

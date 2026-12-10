@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
 const title = msg("Existing Memecoin");
-const description = msg("Connect a memecoin you've already launched to your creator profile.");
+const description = msg("Link a coin you already launched to your creator profile.");
 
 export const generateMetadata = pageMetadata({
   path: "/claim/memecoin",

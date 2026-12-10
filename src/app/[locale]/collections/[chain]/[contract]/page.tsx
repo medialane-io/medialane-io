@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@medialane/ui/json-ld";
 import { fetchCollectionMeta, ipfsToHttpServer } from "@/lib/api-server";
-import { absoluteUrl, alternates, truncateDescription, buildSocialMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { absoluteUrl, alternates, truncateDescription, buildSocialMetadata, buildBreadcrumbJsonLd, socialPage, NOT_IN_SEARCH, pageTranslator } from "@/lib/seo";
+import { msg } from "@medialane/ui/i18n";
 import { chainFromSlug } from "@/lib/routes";
 import CollectionPageClient from "./collection-page-client";
 
@@ -18,12 +19,11 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { chain, contract, locale } = await params;
-  const col = await fetchCollectionMeta(contract);
+  const [col, t] = await Promise.all([fetchCollectionMeta(contract), pageTranslator(locale)]);
 
   const name        = col?.name ?? "Collection";
   const description = truncateDescription(
-    col?.description
-      ?? `Browse ${col?.totalSupply ?? ""} items in the ${name} collection on Medialane.`.trim()
+    col?.description ?? t(msg("Browse the works in {name} and see the license for each one."), { name })
   );
   const rawImage    = col?.image;
   const imageUrl    = rawImage ? ipfsToHttpServer(rawImage) : undefined;
@@ -33,7 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: name,
     description,
     alternates: alternates(path, locale),
-    ...buildSocialMetadata({ title: name, description, imageUrl }),
+    ...buildSocialMetadata({ title: name, description, imageUrl, ...socialPage(path, locale) }),
+    ...(col === null && NOT_IN_SEARCH),
   };
 }
 
@@ -42,7 +43,7 @@ export default async function CollectionPage({ params }: Props) {
   if (!chainFromSlug(chain)) notFound();
   const col = await fetchCollectionMeta(contract);
   const name = col?.name ?? "Collection";
-  const description = col?.description ?? `Browse ${col?.totalSupply ?? ""} items in the ${name} collection on Medialane.`.trim();
+  const description = col?.description ?? `Browse the works in ${name} and see the license for each one.`;
   const imageUrl = ipfsToHttpServer(col?.image ?? "");
   const path = `/collections/${chain}/${contract}`;
 

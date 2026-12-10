@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
 const title = msg("Activities");
-const description = msg("Global marketplace activity on Medialane.");
+const description = msg("Follow every sale and listing across the marketplace as it happens.");
 
 export const generateMetadata = pageMetadata({
   path: "/activities",

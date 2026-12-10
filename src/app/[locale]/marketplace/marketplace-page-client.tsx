@@ -13,7 +13,7 @@ import {
   useMarketplaceFilters,
   ListingsGrid, useMarketActions
 } from "@medialane/ui";
-import { getTokenBySymbol } from "@medialane/sdk";
+import { getTokenBySymbol, type ApiOrder } from "@medialane/sdk";
 import { ActivityTicker } from "@/components/shared/activity-ticker";
 import { useT } from "@medialane/ui/i18n";
 
@@ -31,7 +31,7 @@ function PlatformStatsBar() {
   );
 }
 
-export default function MarketplacePageClient() {
+export default function MarketplacePageClient({ initialOrders }: { initialOrders?: ApiOrder[] }) {
   const t = useT();
   const filters = useMarketplaceFilters();
   const market = useMarketActions();
@@ -65,6 +65,7 @@ export default function MarketplacePageClient() {
         orderType={filters.orderType}
         minPrice={filters.minPrice}
         maxPrice={filters.maxPrice}
+        initialOrders={initialOrders}
       />
     </PageContainer>
   );

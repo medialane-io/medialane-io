@@ -8,6 +8,7 @@ export const {
   fetchCollectionMeta,
   fetchCollectionBySlug,
   fetchFeaturedCollections,
+  fetchActiveOrders,
   fetchDropMeta,
   fetchCoinMeta,
   fetchCreatorProfile,

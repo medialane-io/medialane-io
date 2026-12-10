@@ -9,6 +9,7 @@ export const generateMetadata = pageMetadata({
   path: "/verify",
   title,
   description,
+  robots: { index: false, follow: false },
   social: false,
 });
 

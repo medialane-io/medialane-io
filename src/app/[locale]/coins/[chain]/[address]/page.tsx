@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { chainFromSlug } from "@/lib/routes";
 import { fetchCoinMeta, ipfsToHttpServer } from "@/lib/api-server";
-import { alternates, buildSocialMetadata, buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
+import { alternates, buildSocialMetadata, buildBreadcrumbJsonLd, buildProductJsonLd, socialPage, NOT_IN_SEARCH, pageTranslator } from "@/lib/seo";
+import { msg } from "@medialane/ui/i18n";
 import { JsonLd } from "@medialane/ui/json-ld";
 import { CoinExploreClient } from "./coin-explore-client";
 
@@ -18,10 +19,10 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { chain, address, locale } = await params;
-  const coin = await fetchCoinMeta(address);
+  const [coin, t] = await Promise.all([fetchCoinMeta(address), pageTranslator(locale)]);
 
   const name        = coin?.name ?? "Coin";
-  const description = coin?.description ?? `Buy, hold, and trade ${name} on Medialane.`;
+  const description = coin?.description ?? t(msg("Buy and trade {name} directly from this page."), { name });
   const rawImage    = coin?.image;
   const imageUrl    = rawImage ? ipfsToHttpServer(rawImage) : undefined;
   const path        = `/coins/${chain}/${address}`;
@@ -30,7 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: name,
     description,
     alternates: alternates(path, locale),
-    ...buildSocialMetadata({ title: name, description, imageUrl }),
+    ...buildSocialMetadata({ title: name, description, imageUrl, ...socialPage(path, locale) }),
+    ...(coin === null && NOT_IN_SEARCH),
   };
 }
 

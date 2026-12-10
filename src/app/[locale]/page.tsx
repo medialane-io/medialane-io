@@ -3,8 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 import { fetchFeaturedCollections } from "@/lib/api-server";
 
-const title = msg("Medialane — Creator Launchpad + NFT Marketplace");
-const description = msg("Create and trade intellectual property on Starknet.");
+const title = msg("Medialane Creator Launchpad & NFT Marketplace");
+const description = msg("Create and trade digital assets with privacy by design. Creators and owners receive 99% of every sale.");
 
 export const generateMetadata = pageMetadata({
   path: "/",
