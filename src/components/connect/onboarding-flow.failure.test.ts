@@ -8,7 +8,7 @@ describe("what someone is told when the wallet cannot be made", () => {
     const notice = describeWalletFailure(unsupported("no-prf"));
     expect(notice.kind).toBe("unsupported-passkey");
     expect(notice.canRetry).toBe(true);
-    expect(notice.message).toBe("Update the browser and try again.");
+    expect(notice.message).toBe("Update the browser.");
   });
 
   test("no passkeys at all is not offered a retry that cannot work", () => {
@@ -21,14 +21,14 @@ describe("what someone is told when the wallet cannot be made", () => {
     expect(describeWalletFailure(new Error("This browser didn't return a passkey PRF secret.")).kind).toBe("unknown");
   });
 
-  test("any other failure is short and may be retried", () => {
+  test("any other failure says the setup did not finish, and may be retried", () => {
     const notice = describeWalletFailure(new Error("socket hang up"));
     expect(notice.canRetry).toBe(true);
-    expect(notice.message).toBe("Try again.");
+    expect(notice.message).toBe("The wallet setup did not finish.");
   });
 
   test("a failure that is not an Error still produces a message", () => {
-    expect(describeWalletFailure("boom").message).toBe("Try again.");
+    expect(describeWalletFailure("boom").message).toBe("The wallet setup did not finish.");
   });
 
   test("the message never names a browser we have not verified", () => {
