@@ -13,7 +13,8 @@ import { NAV_COMMANDS } from "@/lib/nav-commands";
 import { NavConnectButton } from "@/components/nav-connect-button";
 import { HeaderWalletTrigger } from "@/components/nav-wallet-trigger";
 import { MediaWalletApp } from "@/components/media-wallet-app";
-import { SiteFooter } from "@/components/site-footer";
+import { SiteFooter } from "@medialane/ui/site-footer";
+import { MEDIALANE_APP_URL } from "@medialane/ui/data/site-footer";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { resolveImage } from "@/lib/utils";
 
@@ -51,7 +52,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <HeaderWalletTrigger />
         </div>
         <main className="min-w-0 flex-1 overflow-x-hidden">{children}</main>
-        <SiteFooter />
+        <SiteFooter siteUrl={MEDIALANE_APP_URL} />
       </div>
     </>
   );
