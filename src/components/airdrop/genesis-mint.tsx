@@ -42,7 +42,7 @@ const COPY: GenesisMintCopy = {
   noAccount: msg("Account not found."),
   notStarted: msg("Airdrop has not started yet."),
   ready: msg("Mint the passport"),
-  claim: msg("Join the airdrop"),
+  claim: msg("Claim a spot"),
   claimUnavailable: msg("Airdrop not started yet"),
   working: msg("Registering participation…"),
   wait: msg("Please wait…"),

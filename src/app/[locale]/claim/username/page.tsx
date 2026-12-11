@@ -7,7 +7,7 @@ import { UsernameClaimSection } from "@/components/settings/username-claim-secti
 import { PageAside } from "@medialane/ui/page-aside";
 
 const title = msg("Username");
-const description = msg("Claim a name and a public creator page to share.");
+const description = msg("Claim a name and get a public creator page to share.");
 
 export const generateMetadata = pageMetadata({
   path: "/claim/username",

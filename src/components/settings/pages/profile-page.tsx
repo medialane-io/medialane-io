@@ -71,12 +71,12 @@ export default function ProfileSettingsPage() {
                   value={form.bio}
                   onChange={(e) => setField("bio", e.target.value)}
                   rows={3}
-                  placeholder={t("A short bio…")}
+                  placeholder={t("Tell the world about the creator and the work…")}
                 />
               </div>
             </SettingsSection>
 
-            <SettingsSection title={t("Links")} description={t("Links")}>
+            <SettingsSection title={t("Links")} description={t("Web presence")}>
               {field("websiteUrl", "Website", "https://…")}
               {field("twitterUrl", "Twitter / X", "https://twitter.com/…")}
               {field("discordUrl", "Discord", "https://discord.gg/…")}

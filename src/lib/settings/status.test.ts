@@ -13,7 +13,7 @@ const line = (input: StatusInput, id: string) => accountStatus(input).lines.find
 
 describe("the headline", () => {
   test("reassures when the account is working", () => {
-    expect(accountStatus(working).headline).toEqual({ tone: "ok", text: "Account ready" });
+    expect(accountStatus(working).headline).toEqual({ tone: "ok", text: "Everything is working" });
   });
 
   test("asks to confirm the email, and links to where, when it is not confirmed", () => {

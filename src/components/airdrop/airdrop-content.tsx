@@ -65,7 +65,7 @@ export function AirdropContent() {
       <section className="py-14 space-y-8">
         <div className="max-w-2xl">
           <h2 className="text-3xl sm:text-4xl font-black">{t("Earning XP")}</h2>
-          <p className="text-base text-muted-foreground mt-2 leading-relaxed">{t.rich("XP is tracked on {link}.", { link: <Link href="/rewards" className="text-foreground underline underline-offset-2 hover:text-brand-orange transition-colors">
+          <p className="text-base text-muted-foreground mt-2 leading-relaxed">{t.rich("Every interaction earns XP tracked on {link}.", { link: <Link href="/rewards" className="text-foreground underline underline-offset-2 hover:text-brand-orange transition-colors">
               {t("Rewards")}
             </Link> })}</p>
         </div>
@@ -102,17 +102,17 @@ export function AirdropContent() {
       </section>
 
       <section className="py-14 pb-16 space-y-8">
-        <h2 className="text-3xl sm:text-4xl font-black">{t("Campaign rules")}</h2>
+        <h2 className="text-3xl sm:text-4xl font-black">{t("The fine print")}</h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
 
           <div className="space-y-6">
             <div className="space-y-3">
-              <p className="font-bold text-brand-blue">{t("Eligibility")}</p>
+              <p className="font-bold text-brand-blue">{t("Who can join")}</p>
               <div className="space-y-2.5">
                 {[
-                  msg("Any Medialane account."),
-                  msg("Accounts are free to create."),
+                  msg("Anyone who creates a free Medialane account."),
+                  msg("Open to everyone."),
                 ].map((text) => (
                   <div key={text} className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
@@ -147,7 +147,7 @@ export function AirdropContent() {
               <p>{t("Medialane is a content publishing and creator rewards platform. This campaign is not a financial product, investment scheme, lottery, or gambling service.")}</p>
               <p>{t("Participation does not guarantee any financial return. Fund distributions, if any occur, may take the form of platform credits, digital assets, or other community resources.")}</p>
               <p>{t("The participation record is a digital record of community membership. It has no inherent monetary value and is not a financial instrument.")}</p>
-              <p>{t.rich("Participation means agreement to the {a} and {a2}.", { a: <a href="https://docs.medialane.io/guidelines/campaign-terms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground transition-colors">{t("Campaign Terms")}</a>, a2: <a href="https://docs.medialane.io/guidelines/terms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground transition-colors">{t("Terms of Service")}</a> })}</p>
+              <p>{t.rich("By participating you agree to the {a} and {a2}.", { a: <a href="https://docs.medialane.io/guidelines/campaign-terms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground transition-colors">{t("Campaign Terms")}</a>, a2: <a href="https://docs.medialane.io/guidelines/terms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground transition-colors">{t("Terms of Service")}</a> })}</p>
             </div>
           </div>
 

@@ -16,7 +16,7 @@ const STEP_LABEL: Record<DeploymentStep, string> = {
 };
 
 export const REPLACE_WALLET_WARNING = msg(
-  "Creates a new wallet and switches to it. Save the current recovery key first to keep access to this wallet and its assets.",
+  "Creates a new wallet and switches to it. Save the current recovery key first, or access to this wallet and its assets may be lost.",
 );
 
 interface ReplaceWalletDialogProps {

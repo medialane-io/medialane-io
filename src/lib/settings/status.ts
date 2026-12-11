@@ -35,7 +35,7 @@ function headline(input: StatusInput, t: T): StatusHeadline | null {
     return { tone: "warn", text, href: "/settings/email" };
   }
   if (!walletDeployed) return { tone: "muted", text: t("The wallet is still setting up") };
-  return { tone: "ok", text: t("Account ready") };
+  return { tone: "ok", text: t("Everything is working") };
 }
 
 export function accountStatus(input: StatusInput, t: T = plainT): { headline: StatusHeadline | null; lines: StatusLine[] } {

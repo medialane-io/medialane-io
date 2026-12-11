@@ -8,15 +8,15 @@ import { ValuePropCarousel } from "./value-prop-carousel";
 afterEach(() => cleanup());
 
 const LABELS = [
-  "NFT ownership",
+  "Own NFTs",
   "Privacy by design",
   "Self custody",
   "Worldwide protection",
   "Asset provenance",
   "Censorship resistant",
-  "Permissionless creation",
+  "Create freely",
   "Free to mint",
-  "Creator rewards",
+  "Get rewarded",
   "Global markets",
   "Immutable contracts",
   "Sponsored transactions",
@@ -36,7 +36,7 @@ test("renders all 17 value props in order in the primary track", () => {
 
 test("duplicates the track for a seamless loop", () => {
   const { getAllByText } = render(<ValuePropCarousel />);
-  expect(getAllByText("NFT ownership")).toHaveLength(2);
+  expect(getAllByText("Own NFTs")).toHaveLength(2);
 });
 
 test("marks the duplicate track aria-hidden so screen readers don't double-announce it", () => {
@@ -44,5 +44,5 @@ test("marks the duplicate track aria-hidden so screen readers don't double-annou
 
   const hidden = container.querySelector('div[aria-hidden="true"]');
   expect(hidden).toBeTruthy();
-  expect(within(hidden as HTMLElement).getByText("NFT ownership")).toBeTruthy();
+  expect(within(hidden as HTMLElement).getByText("Own NFTs")).toBeTruthy();
 });

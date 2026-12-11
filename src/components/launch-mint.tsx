@@ -48,7 +48,7 @@ function GenesisNftCard({ minted = false }: { minted?: boolean }) {
 }
 
 const PERKS = [
-  { icon: Gift, label: msg("Free to mint"), sub: msg("Fee-free contracts") },
+  { icon: Gift, label: msg("Free to mint"), sub: msg("Zero protocol fees") },
   { icon: Zap, label: msg("Self-custody"), sub: msg("Secured by a passkey") },
   { icon: Droplets, label: msg("Airdrop passport"), sub: msg("Future distribution") },
   { icon: Shield, label: msg("Programmable IP"), sub: msg("Immutable ownership") },

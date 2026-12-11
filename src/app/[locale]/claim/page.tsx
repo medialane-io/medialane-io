@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
 const title = msg("Claims");
-const description = msg("Claim a username and short links for collections.");
+const description = msg("Claim a username and a short link for collections.");
 
 export const generateMetadata = pageMetadata({
   path: "/claim",

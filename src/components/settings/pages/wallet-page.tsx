@@ -24,21 +24,21 @@ export default function WalletSettingsPage() {
       <SettingsGate>
         <SettingsPage
           title={t("Wallet")}
-          subtitle={t("The wallet and its recovery options.")}
+          subtitle={t("The wallet and how to keep it safe.")}
           icon={<Wallet className="h-4 w-4 text-white" />}
         >
           <AccountSection
             icon={ShieldCheck}
             title={t("Media Wallet")}
             description={t(
-              "A self-custodial wallet: an audited smart contract that holds the account's assets.",
+              "A self-custodial wallet: an audited, battle-tested smart contract that keeps the assets safe and secure.",
             )}
           >
             {address ? (
               <>
                 <div className="space-y-1.5">
                   <p className="text-sm text-muted-foreground">
-                    {t("The account's unique onchain address on Starknet.")}
+                    {t("This is the account's unique onchain address on Starknet.")}
                   </p>
                   <AddressDisplay address={address} full showCopy className="break-all" />
                 </div>
@@ -63,7 +63,7 @@ export default function WalletSettingsPage() {
             <AccountSection
               icon={KeyRound}
               title={t("Recovery key")}
-              description={t("Save this recovery key to restore the Media Wallet on another device.")}
+              description={t("Save this recovery key to back up and recover the Media Wallet on another device.")}
             >
               <ExportKeySection
                 loadSealed={loadSealedOwner}

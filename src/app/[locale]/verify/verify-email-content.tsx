@@ -119,7 +119,7 @@ export default function VerifyEmailContent() {
               </IconTile>
             </div>
             <CardTitle>{t("Add an email")}</CardTitle>
-            <CardDescription>{t("A 6-digit code confirms the address.")}</CardDescription>
+            <CardDescription>{t("A 6-digit code will be sent to confirm the address.")}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col items-center gap-4">
             {error && (

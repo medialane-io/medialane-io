@@ -32,7 +32,7 @@ export function useAppAdapter(): MedialaneApp {
     verifyEmailHref: "/settings/email",
     companion: {
       title: t("Trade with a Starknet wallet"),
-      description: t("Trade this asset on the permissionless Medialane Dapp."),
+      description: t("Interact with this asset on the permissionless Medialane Dapp."),
       icon: Wallet,
       origin: "https://starknet.medialane.io",
     },

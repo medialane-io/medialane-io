@@ -55,7 +55,7 @@ export function SupportForm({ onBack }: { onBack: () => void }) {
       </div>
       <div className="space-y-1.5">
         <label htmlFor="support-message" className="text-xs text-muted-foreground">
-          {t("Description of the problem (optional)")}
+          {t("What happened? (optional)")}
         </label>
         <Textarea
           id="support-message"

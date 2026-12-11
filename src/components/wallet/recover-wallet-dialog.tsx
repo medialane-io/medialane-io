@@ -23,7 +23,7 @@ const STEP_LABEL: Record<Step, string> = {
 };
 
 const WARNING = msg(
-  "Switches to the wallet from this key. Save the current recovery key first to keep access to this wallet and its assets.",
+  "Switches to the wallet from this key. Save the current recovery key first, or access to this wallet and its assets may be lost.",
 );
 
 interface RecoverWalletDialogProps {
