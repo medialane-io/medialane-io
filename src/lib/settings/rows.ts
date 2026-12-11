@@ -27,7 +27,7 @@ export function usernameRow(approved: string | null, claimStatus: string | null)
 }
 
 export function accountTitle(name: string | null | undefined, email: string | null | undefined): string {
-  return name || email || "Your account";
+  return name || email || "Account";
 }
 
 export const emailBannerText = (deadline: string | null | undefined): string =>

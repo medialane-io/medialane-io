@@ -18,24 +18,24 @@ describe("the headline", () => {
 
   test("asks to confirm the email, and links to where, when it is not confirmed", () => {
     const h = accountStatus({ ...working, email: { email: "a@b.co", verified: false } }).headline;
-    expect(h).toEqual({ tone: "warn", text: "Confirm your email to keep your account", href: "/settings/email" });
+    expect(h).toEqual({ tone: "warn", text: "Confirm the email to keep the account", href: "/settings/email" });
   });
 
   test("names the date in the headline when there is a deadline", () => {
     const h = accountStatus({ ...working, email: { email: "a@b.co", verified: false, deadline: "2026-10-10T12:00:00.000Z" } }).headline;
-    expect(h).toEqual({ tone: "warn", text: "Confirm your email by 10 October to keep your account", href: "/settings/email" });
+    expect(h).toEqual({ tone: "warn", text: "Confirm the email by 10 October to keep the account", href: "/settings/email" });
   });
 
   test("says the wallet is still setting up, as a calm notice", () => {
     expect(accountStatus({ ...working, walletDeployed: false }).headline).toEqual({
       tone: "muted",
-      text: "Your wallet is still setting up",
+      text: "The wallet is still setting up",
     });
   });
 
   test("the email matters more than the wallet when both need a look", () => {
     const h = accountStatus({ ...working, walletDeployed: false, email: { email: "a@b.co", verified: false } }).headline;
-    expect(h?.text).toBe("Confirm your email to keep your account");
+    expect(h?.text).toBe("Confirm the email to keep the account");
   });
 
   test("an account with no recovery or a single device is still working", () => {

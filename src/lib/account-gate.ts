@@ -1,7 +1,7 @@
 import { UserFacingError } from "@medialane/ui";
 
 export const ACCOUNT_NOT_READY = "Refresh to continue.";
-export const SESSION_REQUIRED = "Secure your account first";
+export const SESSION_REQUIRED = "Secure the account first";
 
 export function requireAccount<T>(value: T | null | undefined): asserts value is T {
   if (!value) throw new UserFacingError(ACCOUNT_NOT_READY);

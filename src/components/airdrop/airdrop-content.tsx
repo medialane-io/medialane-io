@@ -64,7 +64,7 @@ export function AirdropContent() {
 
       <section className="py-14 space-y-8">
         <div className="max-w-2xl">
-          <h2 className="text-3xl sm:text-4xl font-black">{t("How you earn")}</h2>
+          <h2 className="text-3xl sm:text-4xl font-black">{t("Earning XP")}</h2>
           <p className="text-base text-muted-foreground mt-2 leading-relaxed">{t.rich("Every interaction earns XP tracked on {link}.", { link: <Link href="/rewards" className="text-foreground underline underline-offset-2 hover:text-brand-orange transition-colors">
               {t("Rewards")}
             </Link> })}</p>
@@ -123,7 +123,7 @@ export function AirdropContent() {
             </div>
 
             <div className="space-y-3">
-              <p className="font-bold text-destructive/80">{t("What gets you removed")}</p>
+              <p className="font-bold text-destructive/80">{t("Disqualification")}</p>
               <div className="space-y-2.5">
                 {[
                   msg("Automated bots or duplicate registrations."),

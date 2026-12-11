@@ -292,7 +292,7 @@ export function OnboardingFlow({ start = "email", onDone, autoStartWallet = true
       <div className="w-full space-y-3">
         {errorBanner}
         <p className="text-sm text-muted-foreground">
-          {t("Enter the 6-digit code we sent to")} <span className="text-foreground">{email}</span>.
+          {t("Enter the 6-digit code sent to")} <span className="text-foreground">{email}</span>.
         </p>
         <EmailCodeEntry emailCode={emailCode} onVerify={(code) => void verifyLoginCode(code)} />
       </div>

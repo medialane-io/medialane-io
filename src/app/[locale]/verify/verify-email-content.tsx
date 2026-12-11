@@ -78,7 +78,7 @@ export default function VerifyEmailContent() {
               </div>
             </div>
             <CardTitle>{hasWallet ? t("Loading…") : t("Sign in first")}</CardTitle>
-            {!hasWallet && <CardDescription>{t("You need an account before you can verify an email.")}</CardDescription>}
+            {!hasWallet && <CardDescription>{t("Verifying an email requires an account.")}</CardDescription>}
           </CardHeader>
         </Card>
       </div>
@@ -95,7 +95,7 @@ export default function VerifyEmailContent() {
                 <CheckCircle2 className="h-6 w-6 text-emerald-500" />
               </div>
             </div>
-            <CardTitle>{t("You're all set")}</CardTitle>
+            <CardTitle>{t("All set")}</CardTitle>
             <CardDescription>{t("Email confirmed.")}</CardDescription>
           </CardHeader>
           <CardContent>
@@ -118,8 +118,8 @@ export default function VerifyEmailContent() {
                 <Mail />
               </IconTile>
             </div>
-            <CardTitle>{t("Add your email")}</CardTitle>
-            <CardDescription>{t("We'll send a 6-digit code to confirm it's yours.")}</CardDescription>
+            <CardTitle>{t("Add an email")}</CardTitle>
+            <CardDescription>{t("A 6-digit code will be sent to confirm the address.")}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col items-center gap-4">
             {error && (
@@ -130,7 +130,7 @@ export default function VerifyEmailContent() {
             )}
             <Input
               type="email"
-              placeholder={t("you@example.com")}
+              placeholder={t("name@example.com")}
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && emailInput.trim() && void handleAddEmail()}
@@ -155,8 +155,8 @@ export default function VerifyEmailContent() {
               <ShieldCheck />
             </IconTile>
           </div>
-          <CardTitle>{t("Verify your email")}</CardTitle>
-          <CardDescription>{t("Enter the 6-digit code we sent to {email}.", { email: email ?? "" })}</CardDescription>
+          <CardTitle>{t("Verify the email")}</CardTitle>
+          <CardDescription>{t("Enter the 6-digit code sent to {email}.", { email: email ?? "" })}</CardDescription>
         </CardHeader>
         <CardContent>
           <EmailCodeEntry emailCode={emailCode} onVerify={(code) => void handleVerify(code)} />

@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
 const title = msg("Rewards");
-const description = msg("Earn XP for what you create and trade. The 1% platform fee funds the Creator Fund Airdrop.");
+const description = msg("Earn XP for creating and trading. The 1% platform fee funds the Creator Fund Airdrop.");
 
 export const generateMetadata = pageMetadata({
   path: "/rewards",

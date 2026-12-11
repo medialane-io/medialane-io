@@ -30,11 +30,11 @@ function headline(input: StatusInput, t: T): StatusHeadline | null {
   if (email === null || walletDeployed === null) return null;
   if (!email.verified) {
     const text = email.deadline
-      ? t("Confirm your email by {deadline} to keep your account", { deadline: formatDeadline(email.deadline, "long") })
-      : t("Confirm your email to keep your account");
+      ? t("Confirm the email by {deadline} to keep the account", { deadline: formatDeadline(email.deadline, "long") })
+      : t("Confirm the email to keep the account");
     return { tone: "warn", text, href: "/settings/email" };
   }
-  if (!walletDeployed) return { tone: "muted", text: t("Your wallet is still setting up") };
+  if (!walletDeployed) return { tone: "muted", text: t("The wallet is still setting up") };
   return { tone: "ok", text: t("Everything is working") };
 }
 

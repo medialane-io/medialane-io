@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
 const title = msg("Single NFT | Launchpad");
-const description = msg("Publish one work as an NFT with the license you choose. Authorship is protected under international law.");
+const description = msg("Publish one work as an NFT with the chosen license. Authorship is protected under international law.");
 
 export const generateMetadata = pageMetadata({
   path: "/launchpad/single-editions",

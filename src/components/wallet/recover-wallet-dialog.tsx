@@ -23,7 +23,7 @@ const STEP_LABEL: Record<Step, string> = {
 };
 
 const WARNING = msg(
-  "Switches to the wallet from this key. Save your current recovery key first, or you may lose access to this wallet and its assets.",
+  "Switches to the wallet from this key. Save the current recovery key first, or access to this wallet and its assets may be lost.",
 );
 
 interface RecoverWalletDialogProps {
@@ -99,7 +99,7 @@ export function RecoverWalletDialog({ open, onOpenChange }: RecoverWalletDialogP
         onEscapeKeyDown={step ? (e) => e.preventDefault() : undefined}
         {...(step ? { hideClose: true } : {})}
       >
-        <DialogTitle className="sr-only">{t("Recover with your key")}</DialogTitle>
+        <DialogTitle className="sr-only">{t("Recover with a key")}</DialogTitle>
         <DialogDescription className="sr-only">
           {recoveredAddress ? t("Account secured with the recovered wallet") : t(WARNING)}
         </DialogDescription>
@@ -126,7 +126,7 @@ export function RecoverWalletDialog({ open, onOpenChange }: RecoverWalletDialogP
               <IconTile size="lg">
                 <KeyRound />
               </IconTile>
-              <p className="text-xl font-bold">{t("Recover with your key")}</p>
+              <p className="text-xl font-bold">{t("Recover with a key")}</p>
             </div>
             <MarketplaceConfirmStep
               summary={

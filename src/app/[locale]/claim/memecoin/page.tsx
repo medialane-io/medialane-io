@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
 const title = msg("Existing Memecoin");
-const description = msg("Link a coin you already launched to your creator profile.");
+const description = msg("Link an already launched coin to a creator profile.");
 
 export const generateMetadata = pageMetadata({
   path: "/claim/memecoin",
@@ -21,7 +21,7 @@ export default function MemecoinClaimPage() {
     <ClaimRouteShell
       icon={<Coins className="h-4 w-4 text-white" />}
       title={msg("Existing Memecoin")}
-      subtitle={msg("Connect a memecoin you've already launched to your creator profile.")}
+      subtitle={msg("Connect an already launched memecoin to a creator profile.")}
       aside={<PageAside kind="claimMemecoin" />}
     >
       <ClaimGate>

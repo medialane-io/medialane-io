@@ -29,7 +29,7 @@ describe("a claim page when someone is signed out", () => {
       </ClaimGate>,
     );
     expect(screen.queryByText("the claim form")).toBeNull();
-    expect(screen.getByText("Secure your account to make a claim")).toBeTruthy();
+    expect(screen.getByText("Secure the account to make a claim")).toBeTruthy();
   });
 
   test("the button takes them to sign in and brings them back to this claim page", () => {
@@ -53,6 +53,6 @@ describe("a claim page when someone is signed in", () => {
       </ClaimGate>,
     );
     expect(screen.getByText("the claim form")).toBeTruthy();
-    expect(screen.queryByText("Secure your account to make a claim")).toBeNull();
+    expect(screen.queryByText("Secure the account to make a claim")).toBeNull();
   });
 });

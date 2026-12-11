@@ -27,7 +27,7 @@ export default function RecoverySettingsPage() {
             <AccountSection
               icon={KeyRound}
               title={t("Recovery key")}
-              description={t("Save this recovery key to back up and recover your Media Wallet on another device.")}
+              description={t("Save this recovery key to back up and recover the Media Wallet on another device.")}
             >
               <Button asChild variant="soft" size="sm">
                 <Link href="/settings/wallet">{t("Show recovery key")}</Link>
@@ -36,7 +36,7 @@ export default function RecoverySettingsPage() {
           ) : null}
           <AccountSection
             icon={LogIn}
-            title={t("Recover with your key")}
+            title={t("Recover with a key")}
             description={t("Paste a recovery key to switch wallets.")}
           >
             <Button onClick={() => setRecoverOpen(true)} variant="soft" size="sm">

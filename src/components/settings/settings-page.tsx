@@ -50,7 +50,7 @@ export function SettingsGate({ children }: { children: ReactNode }) {
   const { hasWallet } = useWalletNativeSession();
   if (hasWallet) return <>{children}</>;
   return (
-    <PageState icon={Wallet} title={t("Secure your account")} description={t("Secure your account to manage your creator settings.")}>
+    <PageState icon={Wallet} title={t("Secure the account")} description={t("Secure the account to manage creator settings.")}>
       <ActionButton solid asChild>
         <Link href="/connect?redirect_url=/settings">{t("Get started")}</Link>
       </ActionButton>

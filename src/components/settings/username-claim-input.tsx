@@ -46,7 +46,7 @@ export function UsernameClaimInput({
           <AtSign className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
           <Input
             className="pl-7 tabular-nums"
-            placeholder={t("yourname")}
+            placeholder={t("name")}
             value={value}
             onChange={(e) => onChange(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))}
             maxLength={20}
@@ -77,7 +77,7 @@ export function UsernameClaimInput({
         <p className="text-xs text-destructive">{checkReason ?? t("That username is not available.")}</p>
       )}
       {checkState === "available" && (
-        <p className="text-xs text-green-600 dark:text-green-500 font-medium">{t("@{value} is available!", { value })}</p>
+        <p className="text-xs text-green-600 dark:text-green-500 font-medium">{t("@{value} is available", { value })}</p>
       )}
     </div>
   );

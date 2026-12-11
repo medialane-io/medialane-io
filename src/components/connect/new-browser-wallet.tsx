@@ -142,7 +142,7 @@ export function NewBrowserWallet({
             <span className="font-medium">{t("Linking by email")}</span>
             <span className="text-muted-foreground"> · {linked || !readyOn ? t("ready") : t("ready {value}", { value: readyOn })}</span>
           </p>
-          {!linked && <p className="text-xs text-muted-foreground">{t("We'll email you when this device is linked.")}</p>}
+          {!linked && <p className="text-xs text-muted-foreground">{t("An email arrives when this device is linked.")}</p>}
         </div>
       )}
       <div className="space-y-2.5">

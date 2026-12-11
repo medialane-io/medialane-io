@@ -37,7 +37,7 @@ describe("the recovery page", () => {
     expect(getByText("recover dialog")).toBeTruthy();
     hasWallet = false;
     rerender(<RecoverySettingsPage />);
-    expect(queryByText("Secure your account")).toBeTruthy();
+    expect(queryByText("Secure the account")).toBeTruthy();
     expect(getByText("recover dialog")).toBeTruthy();
     expect(mounts).toEqual(["mounted"]);
   });

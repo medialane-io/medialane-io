@@ -41,7 +41,7 @@ export default function AppearanceSettingsPage() {
           <Skeleton className="h-40 w-full" />
         ) : (
           <>
-            <SettingsSection title={t("Avatar & app theme")} description={t("Images for your profile")}>
+            <SettingsSection title={t("Avatar & app theme")} description={t("Profile images")}>
               <AssetPicker
                 assets={assets}
                 isLoading={assetsLoading}

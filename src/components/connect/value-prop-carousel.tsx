@@ -9,7 +9,7 @@ import {
 import { msg, useT } from "@medialane/ui/i18n";
 
 const VALUE_PROPS: { label: string; icon: LucideIcon }[] = [
-  { label: msg("Own your NFTs"), icon: Award },
+  { label: msg("Own NFTs"), icon: Award },
   { label: msg("Privacy by design"), icon: EyeOff },
   { label: msg("Self custody"), icon: KeyRound },
   { label: msg("Worldwide protection"), icon: ShieldCheck },

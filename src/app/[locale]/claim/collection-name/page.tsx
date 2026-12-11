@@ -7,7 +7,7 @@ import { CollectionNameClaim } from "@medialane/ui";
 import { PageAside } from "@medialane/ui/page-aside";
 
 const title = msg("Collection Address");
-const description = msg("Give your collection a short, memorable link that's easy to share.");
+const description = msg("Give a collection a short, memorable link that's easy to share.");
 
 export const generateMetadata = pageMetadata({
   path: "/claim/collection-name",
@@ -20,7 +20,7 @@ export default function ClaimCollectionNamePage() {
     <ClaimRouteShell
       icon={<Link2 className="h-4 w-4 text-white" />}
       title={msg("Collection Address")}
-      subtitle={msg("Give your collection a short, memorable link that's easy to share.")}
+      subtitle={msg("Give a collection a short, memorable link that's easy to share.")}
       aside={<PageAside kind="claimCollectionName" />}
     >
       <ClaimGate>

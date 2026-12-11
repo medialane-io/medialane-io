@@ -14,7 +14,7 @@ export default function DevicesSettingsPage() {
     <SettingsGate>
       <SettingsPage
         title={t("Devices")}
-        subtitle={t("The devices that can sign for your account.")}
+        subtitle={t("The devices that can sign for this account.")}
         icon={<Smartphone className="h-4 w-4 text-white" />}
       >
         {address ? <DevicesSection walletAddress={address} /> : null}

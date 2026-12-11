@@ -31,8 +31,8 @@ export function useAppAdapter(): MedialaneApp {
     connectLabel: t("Connect with email"),
     verifyEmailHref: "/settings/email",
     companion: {
-      title: t("Trade with your Starknet wallet"),
-      description: t("Interact with this asset on our permissionless dapp."),
+      title: t("Trade with a Starknet wallet"),
+      description: t("Interact with this asset on the permissionless Medialane Dapp."),
       icon: Wallet,
       origin: "https://starknet.medialane.io",
     },

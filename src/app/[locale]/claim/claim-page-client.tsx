@@ -11,7 +11,7 @@ export function ClaimPageClient() {
   const t = useT();
   return (
     <PageContainer className="space-y-8">
-      <PageHeader title={t("Claims")} subtitle={t("Claim what's yours on Medialane.")} />
+      <PageHeader title={t("Claims")} subtitle={t("Claim creator assets on Medialane.")} />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
         {CARDS.map((def, index) => (
           <LaunchpadServiceCard key={def.key} def={def} override={OVERRIDES[def.key]} index={index} />
