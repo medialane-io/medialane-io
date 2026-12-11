@@ -29,7 +29,7 @@ export default function SettingsHomePage() {
     <SettingsGate>
       <SettingsPage
         title={t("Settings")}
-        subtitle={t("Your public profile and your account.")}
+        subtitle={t("Public profile and account.")}
         back={false}
         aside={
           <>

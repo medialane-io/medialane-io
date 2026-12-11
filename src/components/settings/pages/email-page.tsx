@@ -65,7 +65,7 @@ export default function EmailSettingsPage() {
                   setChangeStatus("idle");
                   setChangeError(null);
                 }}
-                placeholder={t("you@example.com")}
+                placeholder={t("name@example.com")}
                 disabled={changeStatus === "saving"}
                 className="w-full"
                 onKeyDown={(e) => e.key === "Enter" && input.trim() && void handleChange()}
@@ -80,7 +80,7 @@ export default function EmailSettingsPage() {
                 </Button>
               </div>
               {changeStatus === "error" && changeError ? <p className="text-sm text-destructive">{changeError}</p> : null}
-              <p className="text-xs text-muted-foreground">{t("You'll need to verify the new email.")}</p>
+              <p className="text-xs text-muted-foreground">{t("The new email needs verification.")}</p>
             </div>
           ) : (
             <div className="space-y-4">

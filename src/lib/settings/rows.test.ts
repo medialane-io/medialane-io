@@ -64,7 +64,7 @@ describe("the account title", () => {
   test("falls back to the email, then to a plain label, never a prompt", () => {
     expect(accountTitle(null, "a@b.co")).toBe("a@b.co");
     expect(accountTitle("", "a@b.co")).toBe("a@b.co");
-    expect(accountTitle(undefined, null)).toBe("Your account");
+    expect(accountTitle(undefined, null)).toBe("Account");
   });
 });
 

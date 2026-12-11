@@ -319,10 +319,10 @@ describe("an address that already has an account", () => {
     await enterEmail("new-browser@example.com");
     await enterCode();
     await click(await waitFor(() => screen.getByRole("button", { name: SUPPORT_OPTION })));
-    await type(await waitFor(() => screen.getByLabelText(/What happened/)), "help");
+    await type(await waitFor(() => screen.getByLabelText(/Description of the problem/)), "help");
     await click(screen.getByRole("button", { name: "Send" }));
     await waitFor(() => expect(document.body.textContent).toContain("with support"));
-    expect((screen.getByLabelText(/What happened/) as HTMLTextAreaElement).value).toBe("help");
+    expect((screen.getByLabelText(/Description of the problem/) as HTMLTextAreaElement).value).toBe("help");
   });
 
   test("a different email can be used from this step", async () => {

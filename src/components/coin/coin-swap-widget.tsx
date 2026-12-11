@@ -87,12 +87,12 @@ export function CoinSwapWidget({
     return (
       <div className="rounded-2xl border border-border/60 bg-card/70 p-5 text-center space-y-3">
         <Wallet className="h-8 w-8 mx-auto text-muted-foreground" />
-        <p className="text-sm text-muted-foreground">{t("Secure your account to trade {coinSymbol}.", { coinSymbol })}</p>
+        <p className="text-sm text-muted-foreground">{t("Secure the account to trade {coinSymbol}.", { coinSymbol })}</p>
         <Link
           href="/onboarding"
           className="inline-flex items-center justify-center rounded-full bg-brand-blue px-4 py-2 text-sm font-semibold text-white hover:brightness-110"
         >
-          {t("Secure your account")}
+          {t("Secure the account")}
         </Link>
       </div>
     );
@@ -117,7 +117,7 @@ export function CoinSwapWidget({
 
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
-          <span>{t("You pay")}</span>
+          <span>{t("Pay")}</span>
           {payBalance != null && (
             <button
               className="hover:text-foreground"
@@ -140,7 +140,7 @@ export function CoinSwapWidget({
       </div>
 
       <div className="space-y-1.5">
-        <p className="px-1 text-xs text-muted-foreground">{t("You receive")}</p>
+        <p className="px-1 text-xs text-muted-foreground">{t("Receive")}</p>
         <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-background/60 px-3 py-2.5">
           <span className="min-w-0 flex-1 text-lg font-semibold tabular-nums text-muted-foreground">
             {quoting ? "…" : receiveAmount ?? "0.0"}

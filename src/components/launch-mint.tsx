@@ -48,8 +48,8 @@ function GenesisNftCard({ minted = false }: { minted?: boolean }) {
 }
 
 const PERKS = [
-  { icon: Gift, label: msg("Free to mint"), sub: msg("Zero protocol fees") },
-  { icon: Zap, label: msg("Self-custody"), sub: msg("Secured by your passkey") },
+  { icon: Gift, label: msg("Free to mint"), sub: msg("Fee-free contracts") },
+  { icon: Zap, label: msg("Self-custody"), sub: msg("Secured by a passkey") },
   { icon: Droplets, label: msg("Airdrop passport"), sub: msg("Future distribution") },
   { icon: Shield, label: msg("Programmable IP"), sub: msg("Immutable ownership") },
 ];
@@ -77,7 +77,7 @@ function PerksGrid() {
 }
 
 const MESSAGES = {
-  preparing: msg("Preparing your NFT…"),
+  preparing: msg("Preparing the NFT…"),
   submitting: msg("Submitting transaction…"),
   noAccount: ACCOUNT_NOT_READY,
   notStarted: msg("Mint contract not configured."),
@@ -118,7 +118,7 @@ export function LaunchMint() {
               <div className="space-y-6">
                 <div className="space-y-3">
                   <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.1]">
-                    {t("Secure your")}{" "}
+                    {t("Secure the")}{" "}
                     <span className="text-primary">
                       {t("Medialane account")}
                     </span>
@@ -143,7 +143,7 @@ export function LaunchMint() {
                   <div className="space-y-3">
 
                     <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
-                      {t("Claim your")}{" "}
+                      {t("Claim the")}{" "}
                       <span className="text-primary">
                         {t("NFT")}
                       </span>
@@ -184,7 +184,7 @@ export function LaunchMint() {
                         <Loader2 className="h-12 w-12 animate-spin text-primary" />
                       </div>
                       <div>
-                        <p className="font-semibold">{t("Minting your Genesis NFT…")}</p>
+                        <p className="font-semibold">{t("Minting the Genesis NFT…")}</p>
                         <p className="text-sm text-muted-foreground mt-0.5">
                           {statusMsg ? t(statusMsg) : t("Please wait…")}
                         </p>
@@ -214,9 +214,9 @@ export function LaunchMint() {
                     <div className="space-y-3">
 
                       <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
-                        {t("You're")}{" "}
+                        {t("Genesis NFT")}{" "}
                         <span className="text-primary">
-                          {t("in!")}
+                          {t("claimed")}
                         </span>
                       </h1>
                     </div>
@@ -227,9 +227,9 @@ export function LaunchMint() {
                           <CheckCircle2 className="h-6 w-6 text-emerald-400" />
                         </div>
                         <div>
-                          <p className="font-bold text-emerald-300 text-lg">{t("NFT claimed!")}</p>
+                          <p className="font-bold text-emerald-300 text-lg">{t("NFT claimed")}</p>
                           <p className="text-sm text-muted-foreground">
-                            {t("You're part of the Medialane genesis community.")}
+                            {t("The account is part of the Medialane genesis community.")}
                           </p>
                         </div>
                       </div>

@@ -2,8 +2,8 @@ import { JourneyContent } from "@medialane/ui";
 import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
-const title = msg("Your journey");
-const description = msg("How levels and badges work on Medialane.");
+const title = msg("Levels and badges");
+const description = msg("Levels and badges on Medialane.");
 
 export const generateMetadata = pageMetadata({
   path: "/journey",
@@ -12,5 +12,5 @@ export const generateMetadata = pageMetadata({
 });
 
 export default function JourneyPage() {
-  return <JourneyContent startHint={msg("Get started in seconds.")} />;
+  return <JourneyContent startHint={msg("Create or trade to start earning XP.")} />;
 }

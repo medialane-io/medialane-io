@@ -44,7 +44,7 @@ export function UsernameClaimSection() {
           <div>
             <p className="text-sm font-medium text-foreground">{t("Username active")}</p>
             <p className="mt-0.5 break-words text-sm text-muted-foreground">
-              {t("Your profile is live at")}{" "}
+              {t("The profile is live at")}{" "}
               <a href={profileHref({ username: approvedUsername })} className="font-medium tabular-nums text-primary hover:underline">
                 medialane.io/creator/{approvedUsername}
               </a>
@@ -85,7 +85,7 @@ export function UsernameClaimSection() {
             <p className="mt-0.5 text-sm text-muted-foreground">
               {t.rich("{span} was not approved.{value}", { span: <span className="tabular-nums text-foreground">@{claim.username}</span>, value: claim.adminNotes ? <span className="ml-1 italic">&ldquo;{claim.adminNotes}&rdquo;</span> : null })}
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">{t("You can submit a new claim below.")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("A new claim can be submitted below.")}</p>
           </div>
         </div>
         {claimInput}
@@ -95,7 +95,7 @@ export function UsernameClaimSection() {
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">{t.rich("A shareable URL like {span} after DAO review.", { span: <span className="tabular-nums text-foreground">{t("medialane.io/creator/yourname")}</span> })}</p>
+      <p className="text-sm text-muted-foreground">{t.rich("A shareable URL like {span} after DAO review.", { span: <span className="tabular-nums text-foreground">{t("medialane.io/creator/name")}</span> })}</p>
       {claimInput}
     </div>
   );

@@ -58,12 +58,12 @@ export default function ProfileSettingsPage() {
           </div>
         ) : (
           <>
-            <SettingsSection icon={AtSign} title={t("Username")} description={t("Claim a unique handle for your shareable profile URL.")}>
+            <SettingsSection icon={AtSign} title={t("Username")} description={t("Claim a unique handle for a shareable profile URL.")}>
               <UsernameClaimSection />
             </SettingsSection>
 
-            <SettingsSection title={t("Identity")} description={t("Your public profile")}>
-              {field("name", "Name", "Your name")}
+            <SettingsSection title={t("Identity")} description={t("Public profile")}>
+              {field("name", "Name", "Name")}
               <div className="space-y-1.5">
                 <Label htmlFor="bio">{t("Bio")}</Label>
                 <Textarea
@@ -71,12 +71,12 @@ export default function ProfileSettingsPage() {
                   value={form.bio}
                   onChange={(e) => setField("bio", e.target.value)}
                   rows={3}
-                  placeholder={t("Tell the world about yourself and what you create…")}
+                  placeholder={t("A short bio…")}
                 />
               </div>
             </SettingsSection>
 
-            <SettingsSection title={t("Links")} description={t("Your web presence")}>
+            <SettingsSection title={t("Links")} description={t("Links")}>
               {field("websiteUrl", "Website", "https://…")}
               {field("twitterUrl", "Twitter / X", "https://twitter.com/…")}
               {field("discordUrl", "Discord", "https://discord.gg/…")}

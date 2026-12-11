@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 import VerifyEmailContent from "./verify-email-content";
 
-const title = msg("Verify your email");
+const title = msg("Verify the email");
 const description = msg("Confirm the email to list assets and claim a username.");
 
 export const generateMetadata = pageMetadata({

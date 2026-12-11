@@ -5,8 +5,8 @@ import { msg } from "@medialane/ui/i18n";
 
 export const generateMetadata = pageMetadata({
   path: "/confirm-email",
-  title: msg("Confirm your email"),
-  description: msg("Confirm your email to keep your Medialane account."),
+  title: msg("Confirm the email"),
+  description: msg("Confirm the email to keep the Medialane account."),
   robots: { index: false, follow: false },
   social: false,
 });

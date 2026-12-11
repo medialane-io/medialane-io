@@ -29,7 +29,7 @@ const JOURNEYS = [
   {
     icon: Pencil,
     label: msg("Create Single NFT"),
-    description: msg("Create an immutable NFT with licensing for your content."),
+    description: msg("Create an NFT with a license for the work."),
     href: "/launchpad/single-editions",
     accent: "bg-brand-purple/10 border-brand-purple/20",
     iconColor: "text-brand-purple",
@@ -37,7 +37,7 @@ const JOURNEYS = [
   {
     icon: Package,
     label: msg("Launch NFT Drop"),
-    description: msg("Launch a new collection your audience can get directly from you, for free or at your price."),
+    description: msg("Launch a collection that collectors get directly from the creator, free or at a set price."),
     href: "/launchpad/drop/create",
     accent: "bg-brand-orange/10 border-brand-orange/20",
     iconColor: "text-brand-orange",
@@ -56,7 +56,7 @@ const HIGHLIGHTS = [
   {
     icon: Zap,
     label: msg("Self-custody account"),
-    description: msg("Secured by your device passkey."),
+    description: msg("Secured by the device passkey."),
   },
   {
     icon: Shield,
@@ -66,7 +66,7 @@ const HIGHLIGHTS = [
   {
     icon: Globe,
     label: msg("Starknet mainnet"),
-    description: msg("Every asset is permanent and verifiable."),
+    description: msg("Assets are recorded on Starknet, where anyone can verify them."),
   },
 ] as const;
 
@@ -85,7 +85,7 @@ function OnboardingBanner({
     {
       done: minted,
       label: minted ? "Genesis NFT minted" : "Genesis NFT",
-      sub: minted ? null : t("Claim your welcome gift below"),
+      sub: minted ? null : t("A welcome gift is ready to claim below"),
       tokenId: holding?.tokenId ?? null,
     },
   ];
@@ -170,8 +170,8 @@ export function WelcomePageClient() {
             {t("Welcome")}
           </span>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
-            {t("Your creativity,")}{" "}
-            <span className="text-primary">{t("on-chain.")}</span>
+            {t("Welcome to")}{" "}
+            <span className="text-primary">{t("Medialane")}</span>
           </h1>
           <p className="mt-3 text-base text-muted-foreground max-w-xl">
             {t("Create and trade creative assets.")}
@@ -184,7 +184,7 @@ export function WelcomePageClient() {
           <div className="mt-10">
             <div className="max-w-5xl mx-auto px-4 mb-4">
               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                {t("Mint your genesis NFT")}
+                {t("Mint the genesis NFT")}
               </p>
             </div>
             <LaunchMint />
@@ -229,7 +229,7 @@ export function WelcomePageClient() {
       <FadeIn delay={holding?.owned ? 0.16 : 0.22}>
         <div className="max-w-5xl mx-auto px-4 mt-10">
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
-            {t("Built different")}
+            {t("Account features")}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {HIGHLIGHTS.map((h) => (

@@ -43,7 +43,7 @@ export function EmailVerifyDialog({ open, onOpenChange, email, onVerified, skipI
           <IconTile className="mb-2">
             {verified ? <CheckCircle2 /> : <Mail />}
           </IconTile>
-          <DialogTitle>{verified ? t("You're all set") : t("Verify your email")}</DialogTitle>
+          <DialogTitle>{verified ? t("All set") : t("Verify the email")}</DialogTitle>
           <DialogDescription>
             {verified
               ? t("Email confirmed.")
