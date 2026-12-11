@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <HeaderWalletTrigger />
         </div>
         <main className="min-w-0 flex-1 overflow-x-hidden">{children}</main>
-        <SiteFooter linkGroups={LAUNCHPAD_MARKETPLACE_FOOTER_LINK_GROUPS} bottomLinks={LAUNCHPAD_MARKETPLACE_FOOTER_BOTTOM_LINKS} />
+        <SiteFooter width="app" linkGroups={LAUNCHPAD_MARKETPLACE_FOOTER_LINK_GROUPS} bottomLinks={LAUNCHPAD_MARKETPLACE_FOOTER_BOTTOM_LINKS} />
       </div>
     </>
   );
