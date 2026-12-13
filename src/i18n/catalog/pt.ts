@@ -117,6 +117,7 @@ const pt: Catalog = {
   "How levels and badges work on Medialane.": "Como funcionam níveis e selos na Medialane.",
   "Earning XP": "Como ganhar XP",
   "Profile images": "Imagens do perfil",
+  "Programmable IP": "PI programável",
   "Immutable ownership": "Propriedade imutável",
   "Insufficient {paySymbol} balance.": "Saldo de {paySymbol} insuficiente.",
   "Interact with this asset on the permissionless Medialane Dapp.": "Interaja com este ativo no Medialane Dapp, sem permissão prévia.",
