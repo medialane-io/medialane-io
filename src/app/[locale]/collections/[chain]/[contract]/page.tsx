@@ -7,12 +7,6 @@ import { msg } from "@medialane/ui/i18n";
 import { chainFromSlug } from "@/lib/routes";
 import CollectionPageClient from "./collection-page-client";
 
-export const revalidate = 300;
-
-export function generateStaticParams() {
-  return [];
-}
-
 interface Props {
   params: Promise<{ chain: string; contract: string; locale: string }>;
 }
