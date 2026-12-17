@@ -9,6 +9,8 @@ test("the proxy allows exactly these routes", () => {
       "^accounts$",
       "^activities$",
       "^activities\\/[^/]+$",
+      "^assets\\/[^/]+\\/[^/]+\\/origin$",
+      "^assets\\/origins$",
       "^auth\\/email\\/exists$",
       "^club\\/[^/]+\\/[^/]+$",
       "^club\\/[^/]+\\/[^/]+\\/member\\/[^/]+$",
