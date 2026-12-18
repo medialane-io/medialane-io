@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Allow: /api/proxy/v1/
 Disallow: /api/
 Disallow: /onboarding
 Disallow: /confirm-email
