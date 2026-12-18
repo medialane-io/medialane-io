@@ -7,6 +7,12 @@ import { msg } from "@medialane/ui/i18n";
 import { JsonLd } from "@medialane/ui/json-ld";
 import { CoinExploreClient } from "./coin-explore-client";
 
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return [];
+}
+
 interface Props {
   params: Promise<{ chain: string; address: string; locale: string }>;
 }

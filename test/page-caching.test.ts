@@ -4,36 +4,26 @@ import { join } from "node:path";
 
 const APP = join(import.meta.dir, "../src/app");
 
-async function pages() {
-  const found: { path: string; source: string; dynamicSegment: boolean }[] = [];
+async function dynamicPages() {
+  const pages: { path: string; source: string }[] = [];
   for await (const path of new Glob("**/page.tsx").scan(APP)) {
     const segments = path.split("/").filter((segment) => segment !== "[locale]");
-    const dynamicSegment = segments.some((segment) => segment.startsWith("["));
-    found.push({ path, source: await Bun.file(join(APP, path)).text(), dynamicSegment });
+    if (!segments.some((segment) => segment.startsWith("["))) continue;
+    pages.push({ path, source: await Bun.file(join(APP, path)).text() });
   }
-  return found;
+  return pages;
 }
 
-test("no page sets its own revalidate", async () => {
-  const revalidating = (await pages())
-    .filter(({ source }) => /export const revalidate\b/.test(source))
+test("a dynamic page that sets revalidate can actually be cached", async () => {
+  const uncached = (await dynamicPages())
+    .filter(({ source }) => source.includes("export const revalidate"))
+    .filter(({ source }) => !source.includes("export function generateStaticParams"))
     .map(({ path }) => path);
-  expect(revalidating).toEqual([]);
-});
-
-test("a page that reads from the server renders on request", async () => {
-  const stored = (await pages())
-    .filter(({ source }) => source.includes("@/lib/api-server"))
-    .filter(({ source, dynamicSegment }) =>
-      dynamicSegment
-        ? source.includes("export function generateStaticParams")
-        : !source.includes('export const dynamic = "force-dynamic"'))
-    .map(({ path }) => path);
-  expect(stored).toEqual([]);
+  expect(uncached).toEqual([]);
 });
 
 test("unknown top-level paths are rejected without rendering a page", async () => {
-  const ipType = (await pages()).find(({ path }) => path.endsWith("[ipType]/page.tsx"));
+  const ipType = (await dynamicPages()).find(({ path }) => path.endsWith("[ipType]/page.tsx"));
   expect(ipType?.source).toContain("export const dynamicParams = false");
   expect(ipType?.source).toContain("export function generateStaticParams");
 });

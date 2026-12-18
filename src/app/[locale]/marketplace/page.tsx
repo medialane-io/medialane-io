@@ -13,7 +13,7 @@ export const generateMetadata = pageMetadata({
   imageAlt: msg("Medialane Marketplace"),
 });
 
-export const dynamic = "force-dynamic";
+export const revalidate = 30;
 
 export default async function MarketplacePage() {
   const initialOrders = await fetchActiveOrders(50);
