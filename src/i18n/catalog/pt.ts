@@ -114,7 +114,7 @@ const pt: Catalog = {
   "Go to Medialane": "Ir para a Medialane",
   "Guardian set": "Guardião definido",
   "Hours": "Horas",
-  "How levels and badges work on Medialane.": "Como funcionam níveis e selos na Medialane.",
+  "How levels work on Medialane.": "Como funcionam os níveis na Medialane.",
   "Earning XP": "Como ganhar XP",
   "Profile images": "Imagens do perfil",
   "Programmable IP": "PI programável",

@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
 
 const title = msg("Journey");
-const description = msg("How levels and badges work on Medialane.");
+const description = msg("How levels work on Medialane.");
 
 export const generateMetadata = pageMetadata({
   path: "/journey",
