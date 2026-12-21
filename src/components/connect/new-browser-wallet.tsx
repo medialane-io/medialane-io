@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { AtSign, Check, KeyRound, LifeBuoy, Loader2, Mail, Wallet, type LucideIcon } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { useSession } from "@medialane/ui/utils/use-session";
 import { useFormat, useT } from "@medialane/ui/i18n";
@@ -13,6 +13,7 @@ import { SupportForm } from "./support-form";
 const OPTION_CLASS = "h-auto w-full whitespace-normal py-3";
 
 function OptionButton({
+  icon: Icon,
   title,
   description,
   primary,
@@ -20,6 +21,7 @@ function OptionButton({
   disabled,
   onClick,
 }: {
+  icon: LucideIcon;
   title: string;
   description?: string;
   primary?: boolean;
@@ -31,12 +33,13 @@ function OptionButton({
   return (
     <Button
       variant={primary ? "default" : "soft"}
-      className="h-auto w-full justify-start whitespace-normal px-4 py-3 text-left"
+      className="h-auto w-full items-start justify-start gap-3 whitespace-normal px-4 py-3 text-left"
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
       disabled={disabled}
       onClick={onClick}
     >
+      <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
       <span className="flex flex-1 flex-col gap-0.5">
         <span id={`${id}-title`} className="text-sm font-medium">
           {title}
@@ -47,7 +50,7 @@ function OptionButton({
           </span>
         )}
       </span>
-      {busy && <Loader2 className="h-4 w-4 shrink-0 animate-spin" />}
+      {busy && <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin" />}
     </Button>
   );
 }
@@ -147,33 +150,54 @@ export function NewBrowserWallet({
       )}
       <div className="space-y-2.5">
         {linked ? (
-          <OptionButton primary title={t("Continue")} busy={busy} disabled={busy} onClick={recovery.finish} />
+          <OptionButton primary icon={Check} title={t("Continue")} busy={busy} disabled={busy} onClick={recovery.finish} />
         ) : (
           <OptionButton
             primary
+            icon={KeyRound}
             title={t("Use recovery key")}
-            description={linking ? undefined : t("Links right away")}
+            description={t("Paste the saved recovery key. Opens the wallet here right away.")}
             disabled={busy}
             onClick={() => setView("key")}
           />
         )}
-        {linking ? null : status?.enabled ? (
+        {!linking && status?.enabled && (
           <OptionButton
+            icon={Mail}
             title={t("Link by email")}
-            description={t.plural("Takes {count} day", "Takes {count} days", waitDays)}
+            description={t.plural(
+              "Opens the wallet here after a {count}-day safety wait. An email confirms each step.",
+              "Opens the wallet here after a {count}-day safety wait. An email confirms each step.",
+              waitDays,
+            )}
             busy={busy}
             disabled={busy}
             onClick={recovery.start}
           />
-        ) : (
+        )}
+        {!linking && (
           <OptionButton
+            icon={Wallet}
             title={t("Start a new wallet")}
-            description={t("Creates a fresh wallet for this account.")}
+            description={t("A fresh, empty wallet. Items in the current wallet stay there.")}
+            disabled={busy}
             onClick={() => setView("new-wallet")}
           />
         )}
-        <OptionButton title={t("Use a different email")} disabled={busy} onClick={onUseAnotherEmail} />
-        <OptionButton title={t("Contact support")} disabled={busy} onClick={() => setView("support")} />
+        <OptionButton
+          icon={AtSign}
+          title={t("Use a different email")}
+          description={t("Sign in with another account.")}
+          disabled={busy}
+          onClick={onUseAnotherEmail}
+        />
+        <OptionButton
+          icon={LifeBuoy}
+          title={t("Contact support")}
+          description={t("Write to the team for help.")}
+          disabled={busy}
+          onClick={() => setView("support")}
+        />
       </div>
       {error && <p className="text-sm text-destructive">{error}</p>}
     </div>
