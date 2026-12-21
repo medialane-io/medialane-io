@@ -47,7 +47,6 @@ test("the proxy allows exactly these routes", () => {
       "^remix-offers\\/[^/]+$",
       "^rewards$",
       "^rewards\\/[^/]+$",
-      "^rewards\\/[^/]+\\/events$",
       "^rewards\\/batch$",
       "^rewards\\/config$",
       "^search$",
