@@ -1,6 +1,6 @@
 "use client";
 
-import { ServiceFormShell, cn, ActionButton, PageState } from "@medialane/ui";
+import { ServiceFormShell, cn, ActionButton, PageContainer, PageState } from "@medialane/ui";
 import Link from "@medialane/ui/link";
 import type { ElementType, ReactNode } from "react";
 import { ArrowLeft, ChevronRight, Settings as SettingsIcon, Wallet } from "lucide-react";
@@ -24,24 +24,36 @@ export function SettingsPage({
   back?: boolean;
   children: ReactNode;
 }) {
-  const t = useT();
   return (
     <ServiceFormShell
       icon={icon ?? <SettingsIcon className="h-4 w-4 text-white" />}
       title={title}
       subtitle={subtitle}
       aside={aside}
-      backSlot={
-        back ? (
-          <Link href="/settings" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" />
-            {t("Back")}
-          </Link>
-        ) : undefined
-      }
+      backSlot={back ? <SettingsBack /> : undefined}
     >
       {children}
     </ServiceFormShell>
+  );
+}
+
+function SettingsBack() {
+  const t = useT();
+  return (
+    <Link href="/settings" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <ArrowLeft className="h-4 w-4" />
+      {t("Back")}
+    </Link>
+  );
+}
+
+/** A settings page whose content brings its own header. */
+export function SettingsShowcase({ children }: { children: ReactNode }) {
+  return (
+    <PageContainer variant="narrow" className="max-w-3xl space-y-8 pb-20">
+      <SettingsBack />
+      {children}
+    </PageContainer>
   );
 }
 

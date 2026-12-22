@@ -1,11 +1,12 @@
 "use client";
 
-import { AddressDisplay, ExportKeySection, AccountSection, useMediaWallet } from "@medialane/ui";
+import { AccountSection, ExportKeySection, MediaWalletFeatures, MediaWalletHero } from "@medialane/ui";
 import Link from "@medialane/ui/link";
 import { useState } from "react";
-import { ArrowUpRight, KeyRound, LifeBuoy, RefreshCw, ShieldCheck, Wallet } from "lucide-react";
+import { KeyRound, LifeBuoy, RefreshCw } from "lucide-react";
 import { Button } from "@medialane/ui/button";
-import { SettingsGate, SettingsPage } from "@/components/settings/settings-page";
+import { SettingsGate, SettingsShowcase } from "@/components/settings/settings-page";
+import { useSecurityStatus } from "@/hooks/use-security-status";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { EXPLORER_URL } from "@/lib/constants";
 import { ReplaceWalletDialog, REPLACE_WALLET_WARNING } from "@/components/wallet/replace-wallet-dialog";
@@ -15,49 +16,16 @@ import { useT } from "@medialane/ui/i18n";
 
 export default function WalletSettingsPage() {
   const t = useT();
-  const { address } = useWalletNativeSession();
-  const { open: openWalletPanel } = useMediaWallet();
+  const { address, isDeployed } = useWalletNativeSession();
+  const { devices, guardians } = useSecurityStatus(address);
   const [replaceOpen, setReplaceOpen] = useState(false);
 
   return (
     <>
       <SettingsGate>
-        <SettingsPage
-          title={t("Wallet")}
-          subtitle={t("The wallet and how to keep it safe.")}
-          icon={<Wallet className="h-4 w-4 text-white" />}
-        >
-          <AccountSection
-            icon={ShieldCheck}
-            title={t("Media Wallet")}
-            description={t(
-              "A self-custodial wallet: an audited, battle-tested smart contract that keeps the assets safe and secure.",
-            )}
-          >
-            {address ? (
-              <>
-                <div className="space-y-1.5">
-                  <p className="text-sm text-muted-foreground">
-                    {t("This is the account's unique onchain address on Starknet.")}
-                  </p>
-                  <AddressDisplay address={address} full showCopy className="break-all" />
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button onClick={() => openWalletPanel()} size="sm">
-                    <Wallet className="mr-1.5 h-3.5 w-3.5" />
-                    {t("Open wallet")}
-                  </Button>
-                  <Button asChild variant="soft" size="sm">
-                    <a href={`${EXPLORER_URL}/contract/${address}`} target="_blank" rel="noopener noreferrer">
-                      {t("View account on external explorer")}
-                      <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
-                    </a>
-                  </Button>
-                </div>
-              </>
-            ) : null}
-          </AccountSection>
+        <SettingsShowcase>
+          <MediaWalletHero address={address} isDeployed={isDeployed} explorerUrl={EXPLORER_URL} />
+          <MediaWalletFeatures devices={devices} recoveryReady={guardians ? true : null} />
 
           {address ? (
             <AccountSection
@@ -90,7 +58,7 @@ export default function WalletSettingsPage() {
               {t("Generate a new wallet")}
             </Button>
           </AccountSection>
-        </SettingsPage>
+        </SettingsShowcase>
       </SettingsGate>
       <ReplaceWalletDialog open={replaceOpen} onOpenChange={setReplaceOpen} />
     </>
