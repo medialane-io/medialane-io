@@ -81,7 +81,7 @@ function OnboardingBanner({
   const minted = Boolean(holding?.owned);
   const steps = [
     { done: true, label: t("Account created"), sub: t("Secured with a passkey") },
-    { done: true, label: t("Account secured"), sub: t("MediaWallet on Starknet") },
+    { done: true, label: t("Account secured"), sub: t("Media Wallet on Starknet") },
     {
       done: minted,
       label: minted ? "Genesis NFT minted" : "Genesis NFT",

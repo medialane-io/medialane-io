@@ -130,7 +130,7 @@ const pt: Catalog = {
   "Live on Starknet": "Ao vivo na Starknet",
   "Live onchain": "Ativa onchain",
   "Media Wallet": "Media Wallet",
-  "MediaWallet on Starknet": "MediaWallet na Starknet",
+  "Media Wallet on Starknet": "Media Wallet na Starknet",
   "Medialane Accounts": "Contas Medialane",
   "Medialane Airdrop": "Airdrop Medialane",
   "Medialane Collections": "Coleções Medialane",

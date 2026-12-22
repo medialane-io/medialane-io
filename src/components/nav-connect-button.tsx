@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "@medialane/ui/link";
-import { useNavCommandMenu, ActionButton } from "@medialane/ui";
+import { useNavCommandMenu, ActionButton, MediaWalletIcon } from "@medialane/ui";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { useMediaWallet } from "@medialane/ui";
-import { UserShieldIcon } from "@/components/icons/user-shield-icon";
 import { useT } from "@medialane/ui/i18n";
 
 export function NavConnectButton() {
@@ -18,7 +17,7 @@ export function NavConnectButton() {
       <span className="flex shrink-0 items-center gap-2.5 text-2xs text-muted-foreground/50">
         <ActionButton solid small asChild>
           <Link href="/connect" onClick={closeMenu}>
-            <UserShieldIcon className="h-3.5 w-3.5" />
+            <MediaWalletIcon className="h-4 w-4 brightness-0 invert" />
             {t("Account")}
           </Link>
         </ActionButton>
@@ -38,7 +37,7 @@ export function NavConnectButton() {
         className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98]"
         style={{ backgroundColor: "hsl(var(--brand-blue))" }}
       >
-        <UserShieldIcon className="h-3.5 w-3.5 text-white" />
+        <MediaWalletIcon className="h-4 w-4 brightness-0 invert" />
         {t("Account")}
       </button>
       <Kbd />
