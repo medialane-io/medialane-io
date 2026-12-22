@@ -1,11 +1,9 @@
 "use client";
 
 import { useRouter } from "@medialane/ui/router";
-import { NavWalletTrigger as SharedNavWalletTrigger, useMediaWallet, useCreatorProfile } from "@medialane/ui";
+import { MediaWalletIcon, NavWalletTrigger as SharedNavWalletTrigger, useMediaWallet, useCreatorProfile } from "@medialane/ui";
 
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
-
-import { UserShieldIcon } from "@/components/icons/user-shield-icon";
 
 import { resolveImage } from "@/lib/utils";
 
@@ -24,7 +22,7 @@ export function HeaderWalletTrigger() {
     }
   };
 
-  const icon = <UserShieldIcon className="h-[18px] w-[18px]" style={{ color: "hsl(var(--brand-blue))" }} />;
+  const icon = <MediaWalletIcon className="h-7 w-7" />;
 
   return (
     <SharedNavWalletTrigger
