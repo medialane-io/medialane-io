@@ -23,27 +23,29 @@ export default function RecoverySettingsPage() {
           subtitle={t("Ways to restore this wallet on a new browser or device.")}
           icon={<LifeBuoy className="h-4 w-4 text-white" />}
         >
-          {address ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {address ? (
+              <AccountSection
+                icon={KeyRound}
+                title={t("Recovery key")}
+                description={t("Save this recovery key to back up and recover the Media Wallet on another device.")}
+              >
+                <Button asChild size="sm">
+                  <Link href="/settings/wallet">{t("Show recovery key")}</Link>
+                </Button>
+              </AccountSection>
+            ) : null}
             <AccountSection
-              icon={KeyRound}
-              title={t("Recovery key")}
-              description={t("Save this recovery key to back up and recover the Media Wallet on another device.")}
+              icon={LogIn}
+              title={t("Recover with a key")}
+              description={t("Paste a recovery key to switch wallets.")}
             >
-              <Button asChild variant="soft" size="sm">
-                <Link href="/settings/wallet">{t("Show recovery key")}</Link>
+              <Button onClick={() => setRecoverOpen(true)} size="sm">
+                {t("Enter recovery key")}
               </Button>
             </AccountSection>
-          ) : null}
-          <AccountSection
-            icon={LogIn}
-            title={t("Recover with a key")}
-            description={t("Paste a recovery key to switch wallets.")}
-          >
-            <Button onClick={() => setRecoverOpen(true)} variant="soft" size="sm">
-              {t("Enter recovery key")}
-            </Button>
-          </AccountSection>
-          {address ? <RecoverySection /> : null}
+            {address ? <RecoverySection /> : null}
+          </div>
         </SettingsPage>
       </SettingsGate>
       <RecoverWalletDialog open={recoverOpen} onOpenChange={setRecoverOpen} />

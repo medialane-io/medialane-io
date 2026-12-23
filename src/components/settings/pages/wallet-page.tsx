@@ -1,9 +1,8 @@
 "use client";
 
-import { AccountSection, ExportKeySection, MediaWalletFeatures, MediaWalletHero } from "@medialane/ui";
-import Link from "@medialane/ui/link";
+import { AccountSection, ExportKeySection, MediaWalletActions, MediaWalletFeatures, MediaWalletHero } from "@medialane/ui";
 import { useState } from "react";
-import { KeyRound, LifeBuoy, RefreshCw } from "lucide-react";
+import { KeyRound, RefreshCw } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { SettingsGate, SettingsShowcase } from "@/components/settings/settings-page";
 import { useSecurityStatus } from "@/hooks/use-security-status";
@@ -25,39 +24,28 @@ export default function WalletSettingsPage() {
       <SettingsGate>
         <SettingsShowcase>
           <MediaWalletHero address={address} isDeployed={isDeployed} explorerUrl={EXPLORER_URL} />
-          <MediaWalletFeatures devices={devices} recoveryReady={guardians ? true : null} />
-
-          {address ? (
+          <MediaWalletFeatures />
+          <MediaWalletActions devices={devices} recoveryReady={guardians ? true : null}>
+            {address ? (
+              <AccountSection
+                icon={KeyRound}
+                title={t("Recovery key")}
+                description={t("Save this recovery key to back up and recover the Media Wallet on another device.")}
+              >
+                <ExportKeySection loadSealed={loadSealedOwner} unlock={unlockOwnerKey} />
+              </AccountSection>
+            ) : null}
             <AccountSection
-              icon={KeyRound}
-              title={t("Recovery key")}
-              description={t("Save this recovery key to back up and recover the Media Wallet on another device.")}
+              icon={RefreshCw}
+              destructive
+              title={t("Generate new wallet")}
+              description={t(REPLACE_WALLET_WARNING)}
             >
-              <ExportKeySection
-                loadSealed={loadSealedOwner}
-                unlock={unlockOwnerKey}
-                actions={
-                  <Button asChild variant="soft" size="sm">
-                    <Link href="/settings/recovery">
-                      <LifeBuoy className="mr-1.5 h-3.5 w-3.5" />
-                      {t("Recovery options")}
-                    </Link>
-                  </Button>
-                }
-              />
+              <Button onClick={() => setReplaceOpen(true)} variant="destructive" size="sm">
+                {t("Generate a new wallet")}
+              </Button>
             </AccountSection>
-          ) : null}
-
-          <AccountSection
-            icon={RefreshCw}
-            destructive
-            title={t("Generate new wallet")}
-            description={t(REPLACE_WALLET_WARNING)}
-          >
-            <Button onClick={() => setReplaceOpen(true)} variant="destructive-outline" size="sm">
-              {t("Generate a new wallet")}
-            </Button>
-          </AccountSection>
+          </MediaWalletActions>
         </SettingsShowcase>
       </SettingsGate>
       <ReplaceWalletDialog open={replaceOpen} onOpenChange={setReplaceOpen} />
