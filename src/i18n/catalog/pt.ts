@@ -1,6 +1,7 @@
 import type { Catalog } from "@medialane/ui/i18n";
 
 const pt: Catalog = {
+  "Done": "Concluir",
   ". Balances update shortly.": ". Os saldos são atualizados em instantes.",
   "@{value} is available": "@{value} está disponível",
   "A passkey secures the account.": "Uma passkey protege a conta.",
