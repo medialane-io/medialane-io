@@ -1,6 +1,6 @@
 "use client";
 
-import { LevelBadge, MediaWalletOverlay, type MediaWalletHeaderIdentity, type StarknetFundingOptions, useCreatorProfile, useRewards } from "@medialane/ui";
+import { MediaWalletOverlay, type MediaWalletHeaderIdentity, type StarknetFundingOptions, useCreatorProfile } from "@medialane/ui";
 
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { useWalletWriteAction } from "@/hooks/use-wallet-write-action";
@@ -35,19 +35,9 @@ function useAccountEmail(): string | null {
 function useHeaderIdentity(address: string): MediaWalletHeaderIdentity {
   const { profile } = useCreatorProfile(address);
   const { username } = useMyUsernameClaim();
-  const { data: rewards } = useRewards(address);
   return {
     avatarUrl: resolveImage(profile?.avatarImage),
     headline: username ? `@${username}` : undefined,
-    badge: rewards ? (
-      <LevelBadge
-        level={rewards.currentLevel}
-        name={rewards.currentLevelName}
-        badgeColor={rewards.badgeColor}
-        size="sm"
-        className="absolute -bottom-2 -right-4 shadow-md"
-      />
-    ) : undefined,
   };
 }
 
