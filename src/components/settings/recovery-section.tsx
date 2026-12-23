@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import { LifeBuoy, Loader2, ShieldAlert } from "lucide-react";
 import { AccountSection, describeError } from "@medialane/ui";
 import { Alert, AlertDescription } from "@medialane/ui/alert";
-import { Badge } from "@medialane/ui/badge";
 import { Button } from "@medialane/ui/button";
 import { turnOnRecovery } from "@medialane/sdk/starknet";
 import { getMedialaneClient } from "@/lib/medialane-client";
@@ -66,6 +65,8 @@ export function RecoverySection() {
       icon={LifeBuoy}
       title={t("Recovery by email")}
       description={t("A backup key brings this wallet back on any browser through the account email.")}
+      status={status.enabled ? t("On") : undefined}
+      className="sm:col-span-2"
     >
       {status.state !== "none" && (
         <Alert variant="destructive">
@@ -79,23 +80,15 @@ export function RecoverySection() {
           </AlertDescription>
         </Alert>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">
-          {status.enabled
-            ? t("Recovery by email is active.")
-            : t("Recovery is off.")}
-        </p>
-        {status.enabled ? (
-          <Badge variant="soft" className="border-emerald-500/40 bg-emerald-500/10 text-2xs text-emerald-600 dark:text-emerald-400">
-            {t("On")}
-          </Badge>
-        ) : (
-          <Button onClick={turnOn} disabled={busy !== null || !status.guardianPubkey} variant="soft" size="sm">
+      {status.enabled ? null : (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">{t("Recovery is off.")}</p>
+          <Button onClick={turnOn} disabled={busy !== null || !status.guardianPubkey} size="sm">
             {busy === "on" && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
             {t("Turn on recovery")}
           </Button>
-        )}
-      </div>
+        </div>
+      )}
       {error && <p className="text-sm text-destructive">{error}</p>}
     </AccountSection>
   );
