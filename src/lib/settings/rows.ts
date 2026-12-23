@@ -1,23 +1,4 @@
-export type RowTone = "ok" | "warn" | "muted";
-
-export interface RowStatus {
-  value: string;
-  tone: RowTone;
-}
-
-export function formatDeadline(iso: string, style: "short" | "long"): string {
-  return new Date(iso).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: style === "short" ? "short" : "long" });
-}
-
-export function emailRow(status: { email: string; verified: boolean; deadline?: string | null } | null): RowStatus | null {
-  if (!status) return null;
-  if (status.verified) return { value: "Confirmed", tone: "ok" };
-  return { value: status.deadline ? `Confirm by ${formatDeadline(status.deadline, "short")}` : "Not confirmed", tone: "warn" };
-}
-
-export function walletRow(isDeployed: boolean | null): RowStatus | undefined {
-  return isDeployed === false ? { value: "Setting up", tone: "warn" } : undefined;
-}
+import { formatDeadline, type RowStatus } from "@medialane/ui";
 
 export function usernameRow(approved: string | null, claimStatus: string | null): RowStatus | undefined {
   if (approved) return { value: `@${approved}`, tone: "ok" };

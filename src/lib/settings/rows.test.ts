@@ -1,41 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { accountTitle, emailBannerText, emailRow, formatDeadline, legacySettingsPath, usernameRow, walletRow } from "./rows";
-
-describe("the email row", () => {
-  test("shows nothing while the status is still loading", () => {
-    expect(emailRow(null)).toBeNull();
-  });
-
-  test("warns when the email is not confirmed yet", () => {
-    expect(emailRow({ email: "a@b.co", verified: false })).toEqual({ value: "Not confirmed", tone: "warn" });
-  });
-
-  test("names the date when there is a deadline, short enough for a row", () => {
-    expect(emailRow({ email: "a@b.co", verified: false, deadline: "2026-10-10T12:00:00.000Z" })).toEqual({
-      value: "Confirm by 10 Oct",
-      tone: "warn",
-    });
-  });
-
-  test("a confirmed email ignores any deadline", () => {
-    expect(emailRow({ email: "a@b.co", verified: true, deadline: "2026-10-10T12:00:00.000Z" })).toEqual({ value: "Confirmed", tone: "ok" });
-  });
-
-  test("is calm once the email is confirmed", () => {
-    expect(emailRow({ email: "a@b.co", verified: true })).toEqual({ value: "Confirmed", tone: "ok" });
-  });
-});
-
-describe("the wallet row", () => {
-  test("only speaks up while the wallet is still being set up", () => {
-    expect(walletRow(false)).toEqual({ value: "Setting up", tone: "warn" });
-  });
-
-  test("says nothing when the wallet is ready or still being checked", () => {
-    expect(walletRow(true)).toBeUndefined();
-    expect(walletRow(null)).toBeUndefined();
-  });
-});
+import { accountTitle, emailBannerText, legacySettingsPath, usernameRow } from "./rows";
 
 describe("the username row", () => {
   test("shows the handle once it is approved", () => {
@@ -78,13 +42,6 @@ describe("links to the old tabbed settings", () => {
     expect(legacySettingsPath(undefined)).toBeNull();
     expect(legacySettingsPath("")).toBeNull();
     expect(legacySettingsPath("nonsense")).toBeNull();
-  });
-});
-
-describe("writing a deadline as a date", () => {
-  test("is a plain date in UTC, short or long", () => {
-    expect(formatDeadline("2026-10-10T23:59:00.000Z", "short")).toBe("10 Oct");
-    expect(formatDeadline("2026-10-10T23:59:00.000Z", "long")).toBe("10 October");
   });
 });
 
