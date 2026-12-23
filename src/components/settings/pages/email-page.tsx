@@ -1,141 +1,16 @@
 "use client";
 
-import { describeError, AccountSection, StatusPill } from "@medialane/ui";
-import { useState } from "react";
-import { Loader2, Mail } from "lucide-react";
-import { Button } from "@medialane/ui/button";
-import { Input } from "@medialane/ui/input";
-import { SettingsGate, SettingsPage } from "@/components/settings/settings-page";
-import { EmailVerifyDialog } from "@/components/settings/email-verify-dialog";
+import { EmailSettingsPage } from "@medialane/ui";
+import { SettingsGate } from "@/components/settings/settings-gate";
 import { useAccountEmail } from "@/hooks/use-account-email";
-import { formatDeadline } from "@/lib/settings/rows";
-import { useT } from "@medialane/ui/i18n";
+import { getMedialaneClient } from "@/lib/medialane-client";
 
-export default function EmailSettingsPage() {
-  const t = useT();
-  const { status, markVerified, changeEmail } = useAccountEmail();
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [skipInitialSend, setSkipInitialSend] = useState(false);
-  const [editOpen, setEditOpen] = useState(false);
-  const [input, setInput] = useState("");
-  const [changeStatus, setChangeStatus] = useState<"idle" | "saving" | "error">("idle");
-  const [changeError, setChangeError] = useState<string | null>(null);
+const codeApi = () => getMedialaneClient().api.account;
 
-  async function handleChange() {
-    const email = input.trim();
-    if (!email) return;
-    setChangeStatus("saving");
-    setChangeError(null);
-    try {
-      await changeEmail(email);
-      setEditOpen(false);
-      setInput("");
-      setChangeStatus("idle");
-      setSkipInitialSend(true);
-      setDialogOpen(true);
-    } catch (err) {
-      setChangeStatus("error");
-      setChangeError(describeError(err).message);
-    }
-  }
-
-  function cancelEdit() {
-    setEditOpen(false);
-    setInput("");
-    setChangeStatus("idle");
-    setChangeError(null);
-  }
-
+export default function EmailPage() {
   return (
     <SettingsGate>
-      <SettingsPage title={t("Email")} subtitle={t("Used only for account notices and signing back in.")} icon={<Mail className="h-4 w-4 text-white" />}>
-        <AccountSection
-          icon={Mail}
-          title={t("Email")}
-          description={t("Used only for account notices and signing back in.")}
-        >
-          {editOpen ? (
-            <div className="space-y-3">
-              <Input
-                type="email"
-                value={input}
-                onChange={(e) => {
-                  setInput(e.target.value);
-                  setChangeStatus("idle");
-                  setChangeError(null);
-                }}
-                placeholder={t("name@example.com")}
-                disabled={changeStatus === "saving"}
-                className="w-full"
-                onKeyDown={(e) => e.key === "Enter" && input.trim() && void handleChange()}
-              />
-              <div className="flex gap-2">
-                <Button onClick={handleChange} disabled={!input.trim() || changeStatus === "saving"} className="flex-1 sm:flex-none">
-                  {changeStatus === "saving" ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : null}
-                  {t("Save")}
-                </Button>
-                <Button variant="ghost" onClick={cancelEdit} disabled={changeStatus === "saving"}>
-                  {t("Cancel")}
-                </Button>
-              </div>
-              {changeStatus === "error" && changeError ? <p className="text-sm text-destructive">{changeError}</p> : null}
-              <p className="text-xs text-muted-foreground">{t("The new email needs verification.")}</p>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {status ? (
-                <>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="min-w-0 truncate text-sm text-foreground">{status.email}</span>
-                    {status.verified ? (
-                      <StatusPill tone="ok">{t("Verified")}</StatusPill>
-                    ) : (
-                      <StatusPill tone="warn">{t("Not verified")}</StatusPill>
-                    )}
-                  </div>
-                  {!status.verified && status.deadline ? (
-                    <p className="text-sm text-muted-foreground">{t("Please confirm by {formatDeadline}.", { formatDeadline: formatDeadline(status.deadline, "long") })}</p>
-                  ) : null}
-                </>
-              ) : (
-                <p className="text-sm text-muted-foreground">{t("Loading…")}</p>
-              )}
-              <div className="flex flex-wrap gap-2">
-                {status && !status.verified ? (
-                  <Button
-                    variant="soft"
-                    onClick={() => {
-                      setSkipInitialSend(false);
-                      setDialogOpen(true);
-                    }}
-                  >
-                    {t("Verify email")}
-                  </Button>
-                ) : null}
-                <Button
-                  variant="ghost"
-                  onClick={() => {
-                    setEditOpen(true);
-                    setInput(status?.email ?? "");
-                  }}
-                >
-                  {t("Change email")}
-                </Button>
-              </div>
-            </div>
-          )}
-        </AccountSection>
-
-        {status ? (
-          <EmailVerifyDialog
-            open={dialogOpen}
-            onOpenChange={setDialogOpen}
-            email={status.email}
-            onVerified={markVerified}
-            skipInitialSend={skipInitialSend}
-          />
-        ) : null}
-      </SettingsPage>
+      <EmailSettingsPage {...useAccountEmail()} codeApi={codeApi} />
     </SettingsGate>
   );
 }

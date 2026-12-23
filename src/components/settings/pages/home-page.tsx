@@ -1,17 +1,25 @@
 "use client";
 
-import { ImageIcon, LifeBuoy, Mail, Smartphone, User, Wallet } from "lucide-react";
-import { AccountStatus } from "@/components/settings/account-status";
-import { PortfolioSnapshot, RewardsSnapshot } from "@medialane/ui";
-import { SettingsGate, SettingsGroup, SettingsPage, SettingsRow } from "@/components/settings/settings-page";
+import {
+  AccountSettingsRows,
+  AccountStatus,
+  PortfolioSnapshot,
+  RewardsSnapshot,
+  SettingsGroup,
+  SettingsPage,
+  SettingsRow,
+  useCollectionsByOwner,
+  useMyUsernameClaim,
+  useTokensByOwner,
+  useUserOrders,
+  useWalletSecurity,
+} from "@medialane/ui";
+import { ImageIcon, User } from "lucide-react";
+import { SettingsGate } from "@/components/settings/settings-gate";
 import { useAccountEmail } from "@/hooks/use-account-email";
-import { useCollectionsByOwner, useTokensByOwner, useUserOrders } from "@medialane/ui";
-
-
-import { useSecurityStatus } from "@/hooks/use-security-status";
-import { useMyUsernameClaim } from "@medialane/ui";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
-import { emailRow, usernameRow, walletRow } from "@/lib/settings/rows";
+import { usernameRow } from "@/lib/settings/rows";
+import { mediaWallet } from "@/lib/wallet/client";
 import { useT } from "@medialane/ui/i18n";
 
 export default function SettingsHomePage() {
@@ -22,7 +30,7 @@ export default function SettingsHomePage() {
   const { tokens } = useTokensByOwner(address ?? null, 1, 100);
   const { orders } = useUserOrders(address ?? null);
   const { collections } = useCollectionsByOwner(address ?? null);
-  const { devices, guardians } = useSecurityStatus(address);
+  const { devices, recovery } = useWalletSecurity(address, mediaWallet);
 
   const activeListings = orders.filter((o) => o.status === "ACTIVE" && o.offer.itemType !== "ERC20");
   return (
@@ -33,21 +41,13 @@ export default function SettingsHomePage() {
         back={false}
         aside={
           <>
-            <AccountStatus address={address} email={email} walletDeployed={isDeployed} devices={devices} guardians={guardians} />
+            <AccountStatus address={address} email={email} walletDeployed={isDeployed} devices={devices} recovery={recovery} />
             <PortfolioSnapshot assets={tokens.length} listings={activeListings.length} collections={collections.length} />
             <RewardsSnapshot address={address} />
           </>
         }
       >
-        <SettingsGroup label={t("Account")}>
-          <SettingsRow href="/settings/email" icon={Mail} label={t("Email")} status={emailRow(email)} />
-          <SettingsRow href="/settings/wallet" icon={Wallet} label={t("Wallet")} status={walletRow(isDeployed)} />
-        </SettingsGroup>
-
-        <SettingsGroup label={t("Security")}>
-          <SettingsRow href="/settings/devices" icon={Smartphone} label={t("Devices")} />
-          <SettingsRow href="/settings/recovery" icon={LifeBuoy} label={t("Recovery")} />
-        </SettingsGroup>
+        <AccountSettingsRows email={email} walletDeployed={isDeployed} recovery={recovery} />
 
         <SettingsGroup label={t("Profile")}>
           <SettingsRow

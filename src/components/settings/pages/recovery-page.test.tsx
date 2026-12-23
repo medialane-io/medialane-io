@@ -9,7 +9,9 @@ const mounts: string[] = [];
 await mockForThisFile("@/hooks/use-wallet-native-session", {
   useWalletNativeSession: () => ({ address: hasWallet ? "0xabc" : null, hasWallet }) as never,
 });
-await mockForThisFile("@/components/settings/recovery-section", { RecoverySection: () => null });
+await mockForThisFile("@/lib/medialane-client", {
+  getMedialaneClient: () => ({ api: { account: { walletRecovery: () => new Promise(() => {}) } } }) as never,
+});
 await mockForThisFile("@/components/wallet/recover-wallet-dialog", {
   RecoverWalletDialog: ({ open }: { open: boolean }) => {
     useEffect(() => {

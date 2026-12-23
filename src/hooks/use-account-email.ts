@@ -1,18 +1,13 @@
 "use client";
 
 import { useCallback } from "react";
+import type { EmailStatus } from "@medialane/ui";
 import { useSession, refreshSession } from "@medialane/ui/utils/use-session";
 import { getMedialaneClient } from "@/lib/medialane-client";
 
-interface AccountEmail {
-  email: string;
-  verified: boolean;
-  deadline: string | null;
-}
-
 export function useAccountEmail() {
   const { session } = useSession();
-  const status: AccountEmail | null = session?.email
+  const status: EmailStatus | null = session?.email
     ? { email: session.email, verified: !session.emailDeadline, deadline: session.emailDeadline }
     : null;
 
