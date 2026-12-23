@@ -2,7 +2,7 @@
 
 import { useRouter } from "@medialane/ui/router";
 import { CheckCircle2, Clock, XCircle } from "lucide-react";
-import { Badge } from "@medialane/ui/badge";
+import { StatusPill } from "@medialane/ui";
 import { CopyLinkButton } from "@/components/settings/copy-link-button";
 import { ClaimError, UsernameClaimInput } from "@/components/settings/username-claim-input";
 import { useUsernameClaimForm } from "@/hooks/use-username-claim-form";
@@ -63,9 +63,7 @@ export function UsernameClaimSection() {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-medium text-foreground">{t("Claim under review")}</p>
-            <Badge variant="soft" className="border-yellow-500/40 bg-yellow-500/10 text-2xs text-yellow-700 dark:text-yellow-400">
-              {t("Pending")}
-            </Badge>
+            <StatusPill tone="warn">{t("Pending")}</StatusPill>
           </div>
           <p className="mt-0.5 text-sm text-muted-foreground">
             <span className="font-medium tabular-nums text-foreground">@{claim.username}</span> {t("is in DAO review.")}

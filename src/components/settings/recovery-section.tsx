@@ -66,6 +66,7 @@ export function RecoverySection() {
       title={t("Recovery by email")}
       description={t("A backup key brings this wallet back on any browser through the account email.")}
       status={status.enabled ? t("On") : undefined}
+      statusTone="ok"
       className="sm:col-span-2"
     >
       {status.state !== "none" && (
