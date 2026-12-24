@@ -78,7 +78,7 @@ export function ReplaceWalletDialog({ open, onOpenChange }: ReplaceWalletDialogP
             </div>
             <AddressDisplay address={newAddress} full showCopy className="break-all text-xs" />
             <Button className="w-full h-11" onClick={close}>
-              {t("Done")}
+              {t("Continue")}
             </Button>
           </div>
         ) : step ? (

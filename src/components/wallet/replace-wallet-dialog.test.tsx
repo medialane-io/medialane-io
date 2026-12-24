@@ -44,7 +44,7 @@ describe("the replace wallet dialog", () => {
     expect(calls).toEqual([{ replace: true }]);
   });
 
-  test("when the wallet is ready it shows the finish screen with the new address, and Done refreshes the page", async () => {
+  test("when the wallet is ready it shows the finish screen with the new address, and Continue refreshes the page", async () => {
     const address = "0x" + "ab".repeat(32);
     deploy = async () => ({ sealed: { address } });
     const reloads: number[] = [];
@@ -55,7 +55,7 @@ describe("the replace wallet dialog", () => {
     await waitFor(() => expect(getByText("New wallet active")).toBeTruthy());
     expect(getAllByText("Account secured with a new contract onchain").length).toBeGreaterThan(0);
     expect(reloads).toEqual([]);
-    fireEvent.click(getByText("Done"));
+    fireEvent.click(getByText("Continue"));
     expect(reloads).toEqual([1]);
     Object.defineProperty(window, "location", { configurable: true, value: original });
   });
