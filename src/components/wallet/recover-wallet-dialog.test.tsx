@@ -80,7 +80,7 @@ describe("the recover with your key dialog", () => {
     expect((getByText("Recover wallet") as HTMLButtonElement).disabled).toBe(false);
   });
 
-  test("the account is updated before the browser switches wallets, and Done refreshes the page", async () => {
+  test("the account is updated before the browser switches wallets, and Continue refreshes the page", async () => {
     const reloads: number[] = [];
     const original = window.location;
     Object.defineProperty(window, "location", { configurable: true, value: { ...original, reload: () => reloads.push(1) } });
@@ -91,7 +91,7 @@ describe("the recover with your key dialog", () => {
     expect(events).toEqual(["sealed", "proof", "recovered", "saved", "notified"]);
     expect(getAllByText("Account secured with the recovered wallet").length).toBeGreaterThan(0);
     expect(reloads).toEqual([]);
-    fireEvent.click(getByText("Done"));
+    fireEvent.click(getByText("Continue"));
     expect(reloads).toEqual([1]);
     Object.defineProperty(window, "location", { configurable: true, value: original });
   });

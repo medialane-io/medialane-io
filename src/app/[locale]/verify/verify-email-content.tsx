@@ -100,7 +100,7 @@ export default function VerifyEmailContent() {
           </CardHeader>
           <CardContent>
             <ActionButton solid onClick={() => router.back()} className="w-full">
-              {t("Done")}
+              {t("Continue")}
             </ActionButton>
           </CardContent>
         </Card>

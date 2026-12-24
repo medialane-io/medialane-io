@@ -115,7 +115,7 @@ export function RecoverWalletDialog({ open, onOpenChange }: RecoverWalletDialogP
             </div>
             <AddressDisplay address={recoveredAddress} full showCopy className="break-all text-xs" />
             <Button className="w-full h-11" onClick={close}>
-              {t("Done")}
+              {t("Continue")}
             </Button>
           </div>
         ) : step ? (
