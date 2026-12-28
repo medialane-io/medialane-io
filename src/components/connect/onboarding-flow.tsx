@@ -1,6 +1,6 @@
 "use client";
 
-import { EmailCodeEntry, RESEND_COOLDOWN_SECONDS, checkWalletStep, describeError, describeWalletFailure, detectPasskeySupport, isPasskeyCancelled, refreshWalletStep } from "@medialane/ui";
+import { EmailCodeEntry, NewBrowserWallet, RESEND_COOLDOWN_SECONDS, checkWalletStep, describeError, describeWalletFailure, detectPasskeySupport, isPasskeyCancelled, refreshWalletStep } from "@medialane/ui";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Button } from "@medialane/ui/button";
 import { Alert, AlertDescription } from "@medialane/ui/alert";
@@ -17,7 +17,6 @@ import { claimSessionWallet } from "@medialane/sdk/starknet";
 import { createOwnerKey } from "@/lib/wallet/passkey";
 import { removeDevice } from "@/lib/wallet/devices";
 import { AccountHeading } from "./account-card";
-import { NewBrowserWallet } from "./new-browser-wallet";
 import { loadSealedOwner, saveSealedOwner, notifyWalletChange } from "@/lib/wallet/store";
 import { afterEmailCheck, afterRegister } from "@/lib/onboarding/decisions";
 import { isEmailAddress } from "@/lib/onboarding/email";
@@ -166,8 +165,8 @@ export function OnboardingFlow({ start = "email", onDone, autoStartWallet = true
   }, [autoStartWallet, sessionLoading, session, hasWallet, isDeployed, runWalletSetup]);
 
   useEffect(() => {
-    if (mounted && status === "ready") finish();
-  }, [mounted, status, finish]);
+    if (mounted && status === "ready" && flow.step !== "done") finish();
+  }, [mounted, status, flow.step, finish]);
 
   const requestLoginCode = async () => {
     if (await emailCode.send(email)) dispatch({ type: "code-sent" });
@@ -282,11 +281,15 @@ export function OnboardingFlow({ start = "email", onDone, autoStartWallet = true
 
   if (step === "restore-key") {
     return (
-      <NewBrowserWallet
-        onRecovered={() => finish()}
-        onStartNew={() => void runWalletSetup(true)}
-        onUseAnotherEmail={() => void switchEmail()}
-      />
+      <div className="w-full space-y-6">
+        <AccountHeading title={t("Welcome back")} />
+        <NewBrowserWallet
+          wallet={appWallet}
+          onRecovered={() => finish()}
+          onStartNew={() => void runWalletSetup(true)}
+          onUseAnotherEmail={() => void switchEmail()}
+        />
+      </div>
     );
   }
 

@@ -3,15 +3,12 @@
 import { DevicesSettingsPage } from "@medialane/ui";
 import { SettingsGate } from "@/components/settings/settings-gate";
 import { SignOutOtherDevices } from "@/components/settings/sign-out-other-devices";
-import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
-import { mediaWallet } from "@/lib/wallet/client";
-import { loadSealedOwner } from "@/lib/wallet/store";
+import { appWallet } from "@/lib/wallet/client";
 
 export default function DevicesPage() {
-  const { address } = useWalletNativeSession();
   return (
     <SettingsGate>
-      <DevicesSettingsPage address={address} wallet={mediaWallet} loadSealed={loadSealedOwner}>
+      <DevicesSettingsPage wallet={appWallet}>
         <SignOutOtherDevices />
       </DevicesSettingsPage>
     </SettingsGate>
