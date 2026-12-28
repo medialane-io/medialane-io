@@ -1,6 +1,6 @@
 "use client";
 
-import { EmailCodeEntry, RESEND_COOLDOWN_SECONDS, describeError, describeWalletFailure, detectPasskeySupport, isPasskeyCancelled } from "@medialane/ui";
+import { EmailCodeEntry, RESEND_COOLDOWN_SECONDS, checkWalletStep, describeError, describeWalletFailure, detectPasskeySupport, isPasskeyCancelled, refreshWalletStep } from "@medialane/ui";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Button } from "@medialane/ui/button";
 import { Alert, AlertDescription } from "@medialane/ui/alert";
@@ -12,16 +12,15 @@ import { useEmailCode } from "@/hooks/use-email-code";
 import { refreshSession, useSession } from "@medialane/ui/utils/use-session";
 import { fireConfetti } from "@medialane/ui/utils/media-wallet/confetti";
 import { MedialaneApiError } from "@medialane/sdk";
-import { mediaWallet } from "@/lib/wallet/client";
+import { appWallet, mediaWallet } from "@/lib/wallet/client";
 import { claimSessionWallet } from "@medialane/sdk/starknet";
 import { createOwnerKey } from "@/lib/wallet/passkey";
 import { removeDevice } from "@/lib/wallet/devices";
 import { AccountHeading } from "./account-card";
 import { NewBrowserWallet } from "./new-browser-wallet";
 import { loadSealedOwner, saveSealedOwner, notifyWalletChange } from "@/lib/wallet/store";
-import { afterEmailCheck, afterRegister, walletStep } from "@/lib/onboarding/decisions";
+import { afterEmailCheck, afterRegister } from "@/lib/onboarding/decisions";
 import { isEmailAddress } from "@/lib/onboarding/email";
-import { checkWalletStep, refreshWalletStep } from "@/lib/wallet/wallet-step";
 import { flowReducer, initialFlow, retryTarget, type OnboardingStep } from "@/lib/onboarding/flow";
 import { msg, useT } from "@medialane/ui/i18n";
 
@@ -132,7 +131,11 @@ export function OnboardingFlow({ start = "email", onDone, autoStartWallet = true
 
   const continueSignedIn = useCallback(
     async (accountExisted: boolean) => {
-      const next = accountExisted ? await checkWalletStep() : walletStep(null, null);
+      if (!accountExisted) {
+        await runWalletSetup();
+        return;
+      }
+      const next = await checkWalletStep(appWallet);
       if (next.type === "restore-key") {
         dispatch({ type: "key-needed" });
         return;

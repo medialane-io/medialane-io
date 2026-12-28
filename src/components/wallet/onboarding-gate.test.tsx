@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { cleanup, render } from "@testing-library/react";
 import { mockForThisFile } from "../../../test/mock-for-this-file";
-import type { WalletStatus } from "@/lib/wallet/wallet-status";
+import type { WalletStatus } from "@medialane/ui";
 
 const pushed: string[] = [];
 let pathname = "/portfolio";
