@@ -101,7 +101,7 @@ export function NewBrowserWallet({
       <div className="w-full space-y-6">
         <AccountHeading title={welcome} />
         <div className="space-y-4">
-          <RecoveryKeyRestore onRestored={onRecovered} />
+          <RecoveryKeyRestore wallet={session?.walletAddress} onRestored={onRecovered} />
           <Button variant="ghost" className="w-full" onClick={back}>
             {t("Back")}
           </Button>

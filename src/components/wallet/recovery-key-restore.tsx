@@ -8,10 +8,16 @@ import { Input } from "@medialane/ui/input";
 import { sealImportedOwnerKey } from "@/lib/wallet/passkey";
 import { saveSealedOwner, notifyWalletChange } from "@/lib/wallet/store";
 import { isOwnerOf } from "@/lib/wallet/devices";
-import { parseRecoveryKey, InvalidRecoveryKeyError } from "@medialane/sdk/starknet";
+import { normalizeWalletAddress, parseRecoveryKey, InvalidRecoveryKeyError } from "@medialane/sdk/starknet";
 import { useT } from "@medialane/ui/i18n";
 
-export function RecoveryKeyRestore({ onRestored }: { onRestored: () => void }) {
+interface RecoveryKeyRestoreProps {
+  /** The signed-in account's wallet. Only its own key is accepted: saving another one would replace the key on this device. */
+  wallet: string | null | undefined;
+  onRestored: () => void;
+}
+
+export function RecoveryKeyRestore({ wallet, onRestored }: RecoveryKeyRestoreProps) {
   const t = useT();
   const [keyInput, setKeyInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -26,6 +32,8 @@ export function RecoveryKeyRestore({ onRestored }: { onRestored: () => void }) {
       return null;
     }
   })();
+
+  const matches = !!preview && !!wallet && normalizeWalletAddress(preview.walletAddress) === normalizeWalletAddress(wallet);
 
   const restore = async () => {
     setBusy(true);
@@ -64,14 +72,17 @@ export function RecoveryKeyRestore({ onRestored }: { onRestored: () => void }) {
         spellCheck={false}
         className="font-mono text-xs"
       />
-      {preview && (
+      {matches && (
         <p className="text-xs text-muted-foreground">
           {t("This key restores account")}{" "}
           <span className="font-mono text-foreground break-all">{preview.walletAddress}</span>
         </p>
       )}
+      {preview && wallet && !matches && (
+        <p className="text-sm text-destructive">{t("This key is for a different wallet.")}</p>
+      )}
       {err && <p className="text-sm text-destructive">{err}</p>}
-      <Button onClick={restore} disabled={busy || !preview}>
+      <Button onClick={restore} disabled={busy || !matches}>
         {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         {t("Restore account")}
       </Button>

@@ -243,6 +243,7 @@ describe("an address that already has an account", () => {
     getSessionWallet.mockImplementation(async () => ({ walletAddress: WALLET, needsKeySetup: false }));
     await enterEmail("new-browser@example.com");
     await enterCode();
+    session = { email: "new-browser@example.com", walletAddress: WALLET };
     await click(await waitFor(() => screen.getByRole("button", { name: RECOVERY_KEY_OPTION })));
     const input = await waitFor(() => screen.getByPlaceholderText("medialane-recovery:v1:…"));
     const { privateKeyHex } = real.starknet.generateStarkKeyPair();
@@ -257,6 +258,7 @@ describe("an address that already has an account", () => {
     getSessionWallet.mockImplementation(async () => ({ walletAddress: WALLET, needsKeySetup: false }));
     await enterEmail("new-browser@example.com");
     await enterCode();
+    session = { email: "new-browser@example.com", walletAddress: WALLET };
     await click(await waitFor(() => screen.getByRole("button", { name: RECOVERY_KEY_OPTION })));
     const input = await waitFor(() => screen.getByPlaceholderText("medialane-recovery:v1:…"));
     const { privateKeyHex } = real.starknet.generateStarkKeyPair();
