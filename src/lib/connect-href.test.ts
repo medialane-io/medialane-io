@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { connectHref } from "./connect-href";
-import { safeRelativePath } from "./safe-redirect";
+import { safeRelativePath } from "@medialane/ui";
 
 describe("the link that takes a signed-out person to sign in", () => {
   test("brings them back to the page they were on", () => {

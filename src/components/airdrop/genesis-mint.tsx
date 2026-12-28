@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ImageIcon } from "lucide-react";
-import { OnboardingFlow } from "@/components/connect/onboarding-flow";
+import { SignInFlow } from "@medialane/ui";
 import { GenesisMintCard, type GenesisMintCopy } from "@/components/genesis-mint-card";
 import { useT, msg } from "@medialane/ui/i18n";
+import { appWallet } from "@/lib/wallet/client";
 
 export function AirdropEventCard() {
   const t = useT();
@@ -60,7 +61,7 @@ function SignedOut() {
   const t = useT();
   return (
     <div className="w-full max-w-sm space-y-2.5">
-      <OnboardingFlow />
+      <SignInFlow wallet={appWallet} newAccounts="register" />
       <p className="text-xs text-muted-foreground">{t("Takes about 10 seconds.")}</p>
     </div>
   );

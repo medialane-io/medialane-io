@@ -1,42 +1,34 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import { useSearchParams } from "@medialane/ui/router";
-import { AccountCard } from "@/components/connect/account-card";
-import { ValuePropCarousel } from "@/components/connect/value-prop-carousel";
-import { OnboardingFlow, type OnboardingStep } from "@/components/connect/onboarding-flow";
-import { useRedirectWhenDone } from "@/hooks/use-redirect-when-done";
-import { safeRelativePath } from "@/lib/safe-redirect";
-import { msg, useT } from "@medialane/ui/i18n";
+import {
+  Award, Pencil, Trophy, EyeOff, Sparkles, KeyRound, Globe, Lock,
+  ShieldCheck, Radio, Zap, Shuffle, Package, Gem, Fingerprint, Rocket,
+  ShoppingBag,
+} from "lucide-react";
+import { ConnectAccount, type ValueProp } from "@medialane/ui";
+import { msg } from "@medialane/ui/i18n";
+import { appWallet } from "@/lib/wallet/client";
 
-const TITLE = msg("Connect with email");
+const VALUE_PROPS: ValueProp[] = [
+  { label: msg("Own NFTs"), icon: Award },
+  { label: msg("Privacy by design"), icon: EyeOff },
+  { label: msg("Self custody"), icon: KeyRound },
+  { label: msg("Worldwide protection"), icon: ShieldCheck },
+  { label: msg("Asset provenance"), icon: Fingerprint },
+  { label: msg("Censorship resistant"), icon: Radio },
+  { label: msg("Create freely"), icon: Pencil },
+  { label: msg("Free to mint"), icon: Sparkles },
+  { label: msg("Get rewarded"), icon: Trophy },
+  { label: msg("Global markets"), icon: Globe },
+  { label: msg("Immutable contracts"), icon: Lock },
+  { label: msg("Sponsored transactions"), icon: Zap },
+  { label: msg("Remix"), icon: Shuffle },
+  { label: msg("Limited Edition NFTs"), icon: Package },
+  { label: msg("Creator's Fund"), icon: Gem },
+  { label: msg("Creator Launchpad"), icon: Rocket },
+  { label: msg("NFT Marketplace"), icon: ShoppingBag },
+];
 
 export default function ConnectPage() {
-  const t = useT();
-  return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm space-y-8">
-        <Suspense fallback={<AccountCard title={t(TITLE)} />}>
-          <ConnectContent />
-        </Suspense>
-      </div>
-    </div>
-  );
-}
-
-function ConnectContent() {
-  const t = useT();
-  const searchParams = useSearchParams();
-  const onDone = useRedirectWhenDone(safeRelativePath(searchParams.get("redirect_url")) ?? "/");
-  const [step, setStep] = useState<OnboardingStep>("email");
-  const restoring = step === "restore-key";
-
-  return (
-    <>
-      <AccountCard>
-        <OnboardingFlow heading={{ title: t(TITLE) }} onStepChange={setStep} onDone={onDone} />
-      </AccountCard>
-      {restoring ? null : <ValuePropCarousel />}
-    </>
-  );
+  return <ConnectAccount wallet={appWallet} newAccounts="register" home="/" valueProps={VALUE_PROPS} />;
 }
