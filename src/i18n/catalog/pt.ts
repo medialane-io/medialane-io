@@ -216,6 +216,7 @@ const pt: Catalog = {
   "The account is live.": "A conta está ativa.",
   "The fine print": "As regras",
   "The participation record is a digital record of community membership. It has no inherent monetary value and is not a financial instrument.": "O registro de participação é um registro digital de pertencimento à comunidade. Não tem valor monetário intrínseco e não é um instrumento financeiro.",
+  "This key is for a different wallet.": "Esta chave é de outra carteira.",
   "This key restores account": "Esta chave restaura a conta",
   "This link has expired": "Este link expirou",
   "Trade again": "Negociar novamente",
