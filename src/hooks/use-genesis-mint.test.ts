@@ -52,13 +52,9 @@ await mockForThisFile("@/lib/medialane-client", {
         throw new Error(`unexpected ${entrypoint}`);
       },
     },
-    api: {
-      intents: {
-        create: async (kind: string, params: unknown) => {
-          intentCalls.push({ kind, params });
-          return { id: "intent-1", calls: [] };
-        },
-      },
+    createIntent: async (kind: string, params: unknown) => {
+      intentCalls.push({ kind, params });
+      return { id: "intent-1", calls: [] };
     },
   }) as never,
 });
