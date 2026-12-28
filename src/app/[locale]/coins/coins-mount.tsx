@@ -3,7 +3,6 @@
 import { useRouter } from "@medialane/ui/router";
 import Link from "@medialane/ui/link";
 import { CoinsPage, ActionButton, Button } from "@medialane/ui";
-import { useCoinsAdapter, useCoinPriceAdapter, usePriceMapAdapter, coinHref } from "@/lib/coin-adapters";
 import { useT } from "@medialane/ui/i18n";
 
 export function CoinsMount() {
@@ -12,10 +11,6 @@ export function CoinsMount() {
 
   return (
     <CoinsPage
-      useCoins={useCoinsAdapter}
-      usePrice={useCoinPriceAdapter}
-      usePriceMap={usePriceMapAdapter}
-      coinHref={coinHref}
       action={
         <div className="flex items-center gap-2">
           <Button asChild variant="soft">

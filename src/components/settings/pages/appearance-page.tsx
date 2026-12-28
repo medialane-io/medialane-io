@@ -1,14 +1,11 @@
 "use client";
 
-import { AssetPicker, useTokensByOwner, type OwnedAsset } from "@medialane/ui";
+import { AssetPicker, ProfilePreview, SettingsPage, SettingsSection, useMyUsernameClaim, useTokensByOwner, type OwnedAsset } from "@medialane/ui";
 import { CheckCircle2, ImageIcon, Loader2 } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { Skeleton } from "@medialane/ui/skeleton";
-import { ProfileLivePreview } from "@/components/settings/profile-live-preview";
-import { SettingsPage, SettingsSection } from "@medialane/ui";
 import { SettingsGate } from "@/components/settings/settings-gate";
 import { useProfileForm } from "@/hooks/use-profile-form";
-import { useMyUsernameClaim } from "@medialane/ui";
 import { resolveImage } from "@/lib/utils";
 import { useT } from "@medialane/ui/i18n";
 
@@ -32,7 +29,7 @@ export default function AppearanceSettingsPage() {
         subtitle={t("Pick an NFT for the avatar and theme.")}
         icon={<ImageIcon className="h-4 w-4 text-white" />}
         aside={
-          <ProfileLivePreview form={form} approvedUsername={username} walletAddress={address} fallbackImage={assets[0]?.image} />
+          <ProfilePreview form={form} username={username} walletAddress={address} fallbackImage={assets[0]?.image} />
         }
       >
         {isLoading ? (

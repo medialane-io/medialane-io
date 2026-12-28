@@ -1,9 +1,8 @@
 import { AtSign } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { msg } from "@medialane/ui/i18n";
-import { ClaimRouteShell } from "@medialane/ui";
+import { ClaimRouteShell, UsernameClaimSection } from "@medialane/ui";
 import { ClaimGate } from "@/components/claim/claim-gate";
-import { UsernameClaimSection } from "@/components/settings/username-claim-section";
 import { PageAside } from "@medialane/ui/page-aside";
 
 const title = msg("Username");
