@@ -9,7 +9,7 @@ import { requireSignedIn } from "@/lib/account-gate";
 
 import { getMedialaneClient } from "@/lib/medialane-client";
 import { emptyProfileForm, invalidUrlFields, profileFormFrom, profilePayload } from "@/lib/settings/profile";
-import type { ProfileForm } from "@/components/settings/types";
+import type { ProfileForm } from "@medialane/ui";
 
 export function useProfileForm() {
   const { address } = useWalletNativeSession();

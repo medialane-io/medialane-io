@@ -1,4 +1,4 @@
-import type { ProfileForm } from "@/components/settings/types";
+import type { ProfileForm } from "@medialane/ui";
 
 export const URL_FIELDS = ["websiteUrl", "twitterUrl", "discordUrl", "telegramUrl"] as const;
 

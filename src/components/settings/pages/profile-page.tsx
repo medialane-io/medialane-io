@@ -6,13 +6,9 @@ import { Input } from "@medialane/ui/input";
 import { Label } from "@medialane/ui/label";
 import { Skeleton } from "@medialane/ui/skeleton";
 import { Textarea } from "@medialane/ui/textarea";
-import { ProfileLivePreview } from "@/components/settings/profile-live-preview";
-import { SettingsPage, SettingsSection } from "@medialane/ui";
+import { ProfilePreview, SettingsPage, SettingsSection, UsernameClaimSection, useMyUsernameClaim, type ProfileForm } from "@medialane/ui";
 import { SettingsGate } from "@/components/settings/settings-gate";
-import { UsernameClaimSection } from "@/components/settings/username-claim-section";
-import type { ProfileForm } from "@/components/settings/types";
 import { useProfileForm } from "@/hooks/use-profile-form";
-import { useMyUsernameClaim } from "@medialane/ui";
 import { isValidUrl, URL_FIELDS } from "@/lib/settings/profile";
 import { useT } from "@medialane/ui/i18n";
 
@@ -47,7 +43,7 @@ export default function ProfileSettingsPage() {
         subtitle={t("Profile details.")}
         icon={<User className="h-4 w-4 text-white" />}
         aside={
-          <ProfileLivePreview form={form} approvedUsername={approvedUsername} walletAddress={address} fallbackImage={undefined} />
+          <ProfilePreview form={form} username={approvedUsername} walletAddress={address} />
         }
       >
         {isLoading ? (
