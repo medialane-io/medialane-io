@@ -1,11 +1,9 @@
 "use client";
 
 import { AssetPicker, useTokensByOwner, type OwnedAsset } from "@medialane/ui";
-import { useState } from "react";
 import { CheckCircle2, ImageIcon, Loader2 } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { Skeleton } from "@medialane/ui/skeleton";
-import { FastMint } from "@/components/launchpad/fast-mint";
 import { ProfileLivePreview } from "@/components/settings/profile-live-preview";
 import { SettingsPage, SettingsSection } from "@medialane/ui";
 import { SettingsGate } from "@/components/settings/settings-gate";
@@ -19,7 +17,6 @@ export default function AppearanceSettingsPage() {
   const { address, isLoading, form, setField, saving, saveStatus, saveError, save } = useProfileForm();
   const { username } = useMyUsernameClaim();
   const { tokens, isLoading: assetsLoading } = useTokensByOwner(address ?? null, 1, 100);
-  const [fastMintOpen, setFastMintOpen] = useState(false);
 
   const assets: OwnedAsset[] = tokens.map((t) => ({
     contractAddress: t.contractAddress,
@@ -48,7 +45,6 @@ export default function AppearanceSettingsPage() {
                 isLoading={assetsLoading}
                 selected={assets.find((a) => a.image === form.avatarImage) ?? null}
                 onSelect={(asset) => setField("avatarImage", asset.image ?? "")}
-                onMintClick={() => setFastMintOpen(true)}
               />
             </SettingsSection>
 
@@ -72,17 +68,6 @@ export default function AppearanceSettingsPage() {
             </div>
           </>
         )}
-
-        <FastMint
-          presentation="dialog"
-          open={fastMintOpen}
-          onClose={() => setFastMintOpen(false)}
-          mediaKindLock="image"
-          onMinted={(asset) => {
-            setField("avatarImage", asset.image ?? "");
-            setFastMintOpen(false);
-          }}
-        />
       </SettingsPage>
     </SettingsGate>
   );
