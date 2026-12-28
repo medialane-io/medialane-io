@@ -54,7 +54,7 @@ export function useGenesisMint({ address, messages, contract = MINT_CONTRACT }: 
 
       setStatusMsg(messages.submitting);
       await runIntentCalls(signer, () =>
-        getMedialaneClient().api.intents.create("genesis-mint", { owner: signer.address, recipient: address }),
+        getMedialaneClient().createIntent("genesis-mint", { owner: signer.address, recipient: address }),
       );
     });
   }, [address, action, messages, contract]);
