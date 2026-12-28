@@ -10,13 +10,20 @@ export function relyingPartyId(host: string): string {
   return host === "medialane.io" || host.endsWith(".medialane.io") ? CANONICAL_RP_ID : host;
 }
 
-export const { ownerStore, passkeyOwner, walletConsent, mediaWallet } = createAppWallet({
+/** Where existing wallets are saved and how their passkeys open them. Changing a value locks people out of their wallets. */
+export const WALLET_IDENTITY = {
   appName: "Medialane",
-  relyingPartyId: () => relyingPartyId(location.hostname),
   storeKey: "medialane-io.wallet.owner.v1",
   changeEvent: "mlio-wallet",
   prfSalt: "medialane://io/owner-key/v1",
   hkdfInfo: "medialane-io-owner-key",
+};
+
+export const appWallet = createAppWallet({
+  ...WALLET_IDENTITY,
+  relyingPartyId: () => relyingPartyId(location.hostname),
   getClient: getMedialaneClient,
   loadAccountEmail: sessionEmail,
 });
+
+export const { ownerStore, passkeyOwner, walletConsent, mediaWallet } = appWallet;

@@ -1,4 +1,4 @@
-import type { WalletStatus } from "./wallet-status";
+import type { WalletStatus } from "@medialane/ui";
 
 export interface OnboardingGateState {
   pathname: string;

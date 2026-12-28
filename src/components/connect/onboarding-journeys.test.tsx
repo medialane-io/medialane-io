@@ -26,6 +26,12 @@ await mockForThisFile("@/lib/medialane-client", { getMedialaneClient: () => ({ a
 const real = {
   client: await mockForThisFile<WalletClient>("@/lib/wallet/client", (client) => ({
     mediaWallet: { ...client.mediaWallet, completeDeployment } as never,
+    appWallet: {
+      ...client.appWallet,
+      getClient: () => ({ api }),
+      ownerStore: { load: () => localOwner, loadReplacement: () => null },
+      mediaWallet: { isOwnerOf: async () => restoredKeyIsOwner },
+    } as never,
   })),
   starknet: await mockForThisFile("@medialane/sdk/starknet", {
     claimSessionWallet: claimSessionWallet as never,

@@ -16,7 +16,7 @@ import {
 } from "@medialane/ui";
 import { ImageIcon, User } from "lucide-react";
 import { SettingsGate } from "@/components/settings/settings-gate";
-import { useAccountEmail } from "@/hooks/use-account-email";
+import { useSessionEmail } from "@medialane/ui/utils/use-session";
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { usernameRow } from "@/lib/settings/rows";
 import { mediaWallet } from "@/lib/wallet/client";
@@ -25,7 +25,7 @@ import { useT } from "@medialane/ui/i18n";
 export default function SettingsHomePage() {
   const t = useT();
   const { address, isDeployed } = useWalletNativeSession();
-  const { status: email } = useAccountEmail();
+  const email = useSessionEmail();
   const { username, claim } = useMyUsernameClaim();
   const { tokens } = useTokensByOwner(address ?? null, 1, 100);
   const { orders } = useUserOrders(address ?? null);
