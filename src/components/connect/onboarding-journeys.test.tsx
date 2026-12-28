@@ -21,6 +21,12 @@ const completeDeployment = mock(async (_onStep: (s: string) => void, _options?: 
 const getSessionWallet = mock(async (..._args: unknown[]): Promise<{ walletAddress: string; needsKeySetup: boolean } | null> => null);
 const claimSessionWallet = mock(async (..._args: unknown[]) => undefined);
 
+let createKeyError: Error | null = null;
+const createOwnerKey = async () => {
+  if (createKeyError) throw createKeyError;
+  return { privateKeyHex: "0x1", sealed: { credentialId: "c", ownerPubKey: "0x222", address: "0x999", iv: "i", ciphertext: "x" } };
+};
+
 type WalletClient = typeof import("@/lib/wallet/client");
 await mockForThisFile("@/lib/medialane-client", { getMedialaneClient: () => ({ api }) as never });
 const real = {
@@ -28,8 +34,9 @@ const real = {
     mediaWallet: { ...client.mediaWallet, completeDeployment } as never,
     appWallet: {
       ...client.appWallet,
-      getClient: () => ({ api }),
-      ownerStore: { load: () => localOwner, loadReplacement: () => null },
+      getClient: () => ({ api, provider: { getClassHashAt: async () => "0x1" } }),
+      ownerStore: { ...client.ownerStore, load: () => localOwner, loadReplacement: () => null, save: () => {} },
+      passkeyOwner: { createOwnerKey, sealImportedOwnerKey: async (key: { walletAddress: string }) => ({ address: key.walletAddress, ownerPubKey: "0x1" }) },
       mediaWallet: { isOwnerOf: async () => restoredKeyIsOwner },
     } as never,
   })),
@@ -44,15 +51,10 @@ await mockForThisFile("@/lib/wallet/store", {
   notifyWalletChange: () => {},
 });
 let restoredKeyIsOwner = true;
-let createKeyError: Error | null = null;
 await mockForThisFile("@/lib/wallet/passkey", {
-  createOwnerKey: (async () => {
-    if (createKeyError) throw createKeyError;
-    return { privateKeyHex: "0x1", sealed: { credentialId: "c", ownerPubKey: "0x222", address: "0x999", iv: "i", ciphertext: "x" } };
-  }) as never,
-  sealImportedOwnerKey: (async (key: { walletAddress: string }) => ({ address: key.walletAddress, ownerPubKey: "0x1" })) as never,
+  createOwnerKey: createOwnerKey as never,
 });
-await mockForThisFile("@/lib/wallet/devices", { removeDevice: async () => {}, isOwnerOf: async () => restoredKeyIsOwner });
+await mockForThisFile("@/lib/wallet/devices", { removeDevice: async () => {} });
 await mockForThisFile("@medialane/ui/utils/media-wallet/confetti", { fireConfetti: () => {} });
 let nativeSession: { hasWallet: boolean; isDeployed: boolean | null; status: string } = { hasWallet: false, isDeployed: null, status: "none" };
 await mockForThisFile("@/hooks/use-wallet-native-session", { useWalletNativeSession: () => nativeSession as never });
@@ -118,6 +120,21 @@ describe("a new io user", () => {
     expect(api.account.requestEmailCode).not.toHaveBeenCalled();
     expect(completeDeployment).toHaveBeenCalledTimes(1);
     expect(api.account.upsertMyWallet).not.toHaveBeenCalled();
+  });
+});
+
+describe("someone whose wallet is already ready", () => {
+  test("finishes once, although finishing checks the wallet again", async () => {
+    session = { email: "ready@example.com", walletAddress: WALLET };
+    nativeSession = { hasWallet: true, isDeployed: true, status: "ready" };
+    const flow = () => <OnboardingFlow onDone={onDone} />;
+    const { rerender } = render(flow());
+    await settle();
+    for (const status of ["checking", "ready"]) {
+      nativeSession = { ...nativeSession, status };
+      await act(async () => rerender(flow()));
+    }
+    expect(done).toEqual([{ celebrated: false }]);
   });
 });
 
@@ -270,7 +287,7 @@ describe("an address that already has an account", () => {
     const { privateKeyHex } = real.starknet.generateStarkKeyPair();
     await type(input, real.starknet.encodeRecoveryKey({ walletAddress: WALLET, privateKey: privateKeyHex }));
     await click(screen.getByRole("button", { name: /Restore account/ }));
-    await waitFor(() => expect(screen.getByText(/Paste the full recovery key for this account/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("This key does not open a wallet.")).toBeTruthy());
     expect(done).toEqual([]);
   });
 
