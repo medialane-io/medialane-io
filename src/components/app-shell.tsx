@@ -18,6 +18,14 @@ import { LAUNCHPAD_MARKETPLACE_FOOTER_LINK_GROUPS } from "@medialane/ui/data/sit
 import { useWalletNativeSession } from "@/hooks/use-wallet-native-session";
 import { resolveImage } from "@/lib/utils";
 
+/**
+ * The page can still be arriving when React starts. React resumes correctly from a component, but not from an
+ * element such as `<main>`: there it discards the server's HTML and draws the page again (error #418).
+ */
+function PageContent({ children }: { children: React.ReactNode }) {
+  return children;
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const suppressAmbient =
@@ -51,7 +59,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="fixed top-4 right-4 sm:right-6 lg:right-8 z-50">
           <HeaderWalletTrigger />
         </div>
-        <main className="min-w-0 flex-1 overflow-x-hidden">{children}</main>
+        <main className="min-w-0 flex-1 overflow-x-hidden">
+          <PageContent>{children}</PageContent>
+        </main>
         <SiteFooter width="app" linkGroups={LAUNCHPAD_MARKETPLACE_FOOTER_LINK_GROUPS} />
       </div>
     </>
