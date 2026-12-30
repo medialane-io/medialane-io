@@ -73,7 +73,8 @@ test("the proxy allows exactly these routes", () => {
       "^wallet-activity$"
     ],
     "POST": [
-      "^auth\\/email\\/(request-code|verify-code|register-account|confirm)$",
+      "^auth\\/email\\/(register-account|confirm)$",
+      "^auth\\/email\\/(request-code|verify-code)$",
       "^auth\\/siws\\/nonce$",
       "^coins\\/sync$",
       "^collection-slug-claims$",
@@ -89,7 +90,8 @@ test("the proxy allows exactly these routes", () => {
       "^swap\\/quote$",
       "^tx\\/sync$",
       "^username-claims$",
-      "^users\\/me\\/(generate-wallet|email|wallet|wallet\\/key|wallet\\/recover-with-key)$",
+      "^users\\/me\\/(email|wallet|wallet\\/recover-with-key)$",
+      "^users\\/me\\/(generate-wallet|wallet\\/key)$",
       "^users\\/me\\/sign-out-other-devices$",
       "^users\\/me\\/support$",
       "^users\\/me\\/wallet\\/recovery(\\/complete)?$"
