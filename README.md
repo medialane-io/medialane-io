@@ -39,6 +39,7 @@ Creators deserve more than a place to post. They deserve a permanent record that
 - **POP Protocol:** Issue soulbound certificates as lasting proof of participation and achievement.
 - **IP Tickets:** Create event tickets with verifiable ownership and validity, which holders can resell.
 - **IP Club:** Create memberships that give your community access to the benefits you offer.
+- **Private Subscriptions:** Sell a subscription without the public seeing what you earn from it. It runs on [starknet.medialane.io](https://starknet.medialane.io/launchpad/subscriptions), with a wallet that can send private payments.
 
 **Licensing**
 - **IP Sponsorship:** Create an onchain deal where a sponsor pays an NFT's creator and receives a license.

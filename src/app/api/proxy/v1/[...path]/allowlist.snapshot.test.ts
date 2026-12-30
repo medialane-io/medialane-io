@@ -44,6 +44,7 @@ test("the proxy allows exactly these routes", () => {
       "^orders\\/user\\/[^/]+$",
       "^pop\\/[^/]+\\/claim-info$",
       "^prices$",
+      "^private-subscriptions\\/[^/]+(\\/payment)?$",
       "^remix-offers$",
       "^remix-offers\\/[^/]+$",
       "^rewards$",
@@ -84,6 +85,7 @@ test("the proxy allows exactly these routes", () => {
       "^metadata\\/(upload|upload-file|upload-directory)$",
       "^paymaster\\/(invoke|deploy)\\/(build|execute)$",
       "^paymaster\\/invoke\\/cosign$",
+      "^private-subscriptions(\\/[^/]+\\/(open|passes))?$",
       "^remix-offers(\\/(auto|self\\/confirm|[^/]+\\/(confirm|reject|extend)))?$",
       "^reports$",
       "^rpc$",
@@ -99,7 +101,8 @@ test("the proxy allows exactly these routes", () => {
     "PATCH": [
       "^collections\\/[^/]+\\/profile$",
       "^creators\\/[^/]+\\/profile$",
-      "^intents\\/[^/]+\\/(confirm|signature)$"
+      "^intents\\/[^/]+\\/(confirm|signature)$",
+      "^private-subscriptions\\/[^/]+$"
     ]
   });
 });
